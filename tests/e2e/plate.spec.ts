@@ -98,8 +98,8 @@ test('CMS project: question, data, clean, save, and open again after browser dat
   await axe(page);
   await page.screenshot({ path: 'test-results/list.png', fullPage: true });
   await page.getByRole('link', { name: /Bệnh viện nên/ }).click();
+  await page.getByRole('link', { name: 'Làm sạch' }).click();
   await expect(undo).toHaveCount(n, { timeout: 60_000 });
-  await expect(page.getByRole('button', { name: 'Dùng dữ liệu này' })).toBeDisabled();
 
   await page.getByRole('button', { name: /đổi sang tiếng Anh/ }).click();
   await expect(page.getByRole('heading', { name: '55.0% of rows have no Number of Discharges' })).toBeVisible();
@@ -227,4 +227,65 @@ test('JSON and tab-separated files open like CSV', async ({ page }) => {
   await upload(page, csv('c.json', '[1,2]'));
   await expect(page.getByRole('alert')).toContainText('không phải một danh sách bản ghi');
   await expect(page.getByText('b.tsv, 1 dòng, 3 cột')).toBeVisible();
+});
+
+test('analysis and dashboard: the published Florida answer, then edit, reload and filter', async ({ page }) => {
+  await create(page);
+  await upload(page, csv('hrrp.csv', cms));
+  await page.getByRole('main').getByRole('link', { name: 'Làm sạch' }).click({ timeout: 60_000 });
+  await page.getByLabel('Tháng trước').check();
+  await page.getByRole('button', { name: 'Tiếp tục' }).click();
+  await page.getByRole('button', { name: 'Dùng dữ liệu này' }).click({ timeout: 60_000 });
+  await page.getByRole('main').getByRole('link', { name: 'Phân tích' }).click({ timeout: 60_000 });
+
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('có Excess Readmission Ratio trên 1', { timeout: 30_000 });
+  await page.getByLabel('Chỉ xem').selectOption('State');
+  await page.locator('.controls select').last().selectOption('FL');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('READM-30-HF-HRRP cao nhất: 67,1% có Excess Readmission Ratio trên 1');
+  await expect(page.getByText('Tính trên 161 dòng có số liệu.')).toBeVisible();
+  await expect(page.getByText('Cùng nhóm này trong toàn bộ dữ liệu là 48,9%.')).toBeVisible();
+  await page.getByRole('button', { name: /READM-30-PN/ }).click();
+  await expect(page.getByRole('complementary')).toContainText('52,4%');
+  await axe(page);
+  await page.screenshot({ path: 'test-results/analysis.png', fullPage: true });
+
+  await page.getByRole('link', { name: 'Xem dashboard' }).click();
+  await expect(page.getByRole('region', { name: 'Câu trả lời' })).toContainText('READM-30-HF-HRRP cao nhất: 67,1%');
+  await expect(page.locator('.dash-chart svg').first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator('.dash-skeleton')).toHaveCount(0, { timeout: 30_000 });
+  await axe(page);
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: 'test-results/dashboard.png', fullPage: true });
+
+  await page.getByRole('button', { name: 'Chỉnh dashboard' }).click();
+  await page.getByRole('button', { name: 'Thêm biểu đồ' }).click();
+  const last = page.locator('.dash-panel').last();
+  await last.getByLabel('Đo').selectOption('avg:Excess Readmission Ratio');
+  await last.getByLabel('So sánh theo').selectOption('State');
+  await expect(last.getByRole('heading')).toHaveText('Top 10 State theo Excess Readmission Ratio trung bình');
+  await expect(last.locator('svg')).toBeVisible();
+  const count = await page.locator('.dash-panel').count();
+  await axe(page);
+  await page.screenshot({ path: 'test-results/dashboard-edit.png', fullPage: true });
+  await page.getByRole('button', { name: 'Xong' }).click();
+
+  await page.reload();
+  await expect(page.locator('.dash-panel')).toHaveCount(count, { timeout: 60_000 });
+  await expect(page.getByRole('heading', { name: 'Top 10 State theo Excess Readmission Ratio trung bình' })).toBeVisible();
+  const saved = JSON.parse(await read(page, 'projects/cms-readmissions/project.json'));
+  expect(saved).toMatchObject({ step: 'dashboard', analysis: { focus: { value: 'FL' } }, clean: { rows: 18_330 } });
+
+  const byCondition = page.locator('.dash-panel', { hasText: 'theo Measure Name' }).first();
+  await byCondition.getByRole('button', { name: 'Xem dạng bảng' }).click();
+  await byCondition.getByRole('button', { name: /READM-30-HF/ }).click();
+  await expect(page.getByRole('button', { name: /Bỏ bộ lọc Measure Name: READM-30-HF/ })).toBeVisible();
+  await expect(page.locator('.dash-kpi', { hasText: 'Số dòng' })).toContainText('3.055');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const step of ['dashboard', 'analysis']) {
+    await page.goto(`/#/p/cms-readmissions/${step}`);
+    await page.waitForTimeout(800);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await page.screenshot({ path: `test-results/${step}-390.png`, fullPage: true });
+  }
 });

@@ -1,6 +1,6 @@
 // One test per auto-pick rule (docs/03, skill chart-selection-dashboard), on fixture schemas. No engine, no AI.
 import { describe, expect, it } from 'vitest';
-import { buildDashboardSpec, isPartToWhole, pickGrain, pickKeyCategories, pickPrimaryDate, pickPrimaryMeasure, pickTopNColumn } from '../../../src/charts/autopick.ts';
+import { buildDashboardSpec, isPartToWhole, isRate, pickGrain, pickKeyCategories, pickPrimaryDate, pickPrimaryMeasure, pickTopNColumn } from '../../../src/charts/autopick.ts';
 import type { PickColumn } from '../../../src/charts/autopick.ts';
 import { dashboardSpecSchema } from '../../../src/contracts/dashboard.ts';
 
@@ -83,8 +83,8 @@ describe('panels', () => {
     expect(neg.panels.find((p) => p.kind === 'category_time')).toMatchObject({ chart: 'multi_line' });
     expect(kinds([date(), col('Channel', 'category', { distinct_approx: 9 }), measure('Amount', 1)])).not.toContain('category_time');
   });
-  it('top N: high-cardinality text, top 10 + Other; a 13 to 50 value category too (extension of docs/03)', () => {
-    expect(buildDashboardSpec(sales).panels.find((p) => p.kind === 'top_n')).toMatchObject({ category: 'Customer', limit: 10, other: true });
+  it('top N: high-cardinality text, top 10; a 13 to 50 value category too (extension of docs/03)', () => {
+    expect(buildDashboardSpec(sales).panels.find((p) => p.kind === 'top_n')).toMatchObject({ category: 'Customer', limit: 10, other: false });
     expect(pickTopNColumn([col('Wide', 'category', { distinct_approx: 30 }), col('Key', 'category', { distinct_approx: 5 })])?.name).toBe('Wide');
     expect(pickTopNColumn([col('Key', 'category', { distinct_approx: 5 })])).toBeNull();
   });
@@ -94,7 +94,7 @@ describe('panels', () => {
   });
   it('relationship: two measures give a scatter, sampled to at most 5,000', () => {
     const spec = buildDashboardSpec([measure('Price', 10), measure('Qty', 2)]);
-    expect(spec.panels.find((p) => p.kind === 'relationship')).toMatchObject({ x: 'Price', y: 'Qty', sample: 5000 });
+    expect(spec.panels.find((p) => p.kind === 'relationship')).toMatchObject({ x: 'Qty', y: 'Price', sample: 5000 });
   });
   it('no measure: a count per category (bars of COUNT(*)), even for a wide category', () => {
     const spec = buildDashboardSpec([col('Branch', 'category', { distinct_approx: 6 }), col('Status', 'boolean', { distinct_approx: 2 })]);
@@ -119,5 +119,23 @@ describe('panels', () => {
     expect(dashboardSpecSchema.safeParse(buildDashboardSpec(sales)).success).toBe(true);
     expect(buildDashboardSpec([])).toMatchObject({ kpis: [{ id: 'rows' }], panels: [] });
     expect(buildDashboardSpec([col('Order ID', 'id')]).panels).toEqual([]);
+  });
+});
+
+describe('Plate: rates are averaged, never added up', () => {
+  it('knows a rate by its name', () => {
+    for (const n of ['Excess Readmission Ratio', 'excess_ratio', 'unitPrice', 'Score', 'Tỷ lệ hoàn', 'Discount %']) expect(isRate(n)).toBe(true);
+    for (const n of ['Amount', 'Number of Discharges', 'Generated', 'Pages', 'Doanh thu']) expect(isRate(n)).toBe(false);
+  });
+  it('builds no total of a rate and no trend from a single date', () => {
+    const spec = buildDashboardSpec([
+      measure('Excess Ratio', 9000), measure('Discharges', 5), col('Condition', 'category', { distinct_approx: 6 }),
+      date('Start Date', { min: '2021-07-01', max: '2021-07-01', distinct_approx: 1 }),
+    ]);
+    const measures = [...spec.kpis.map((k) => k.measure), ...spec.panels.flatMap((p) => ('measure' in p && p.kind !== 'distribution' ? [p.measure] : []))];
+    expect(measures).not.toContainEqual({ agg: 'sum', column: 'Excess Ratio' });
+    expect(measures).toContainEqual({ agg: 'sum', column: 'Discharges' });
+    expect(spec.filters.date).toBeNull();
+    expect(spec.panels.some((p) => p.kind === 'trend')).toBe(false);
   });
 });

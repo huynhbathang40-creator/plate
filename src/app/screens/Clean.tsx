@@ -76,9 +76,13 @@ export function Clean({ project }: { project: Project }) {
         {t(`head.${h.kind}.body`, vars)} {t(b > a ? 'clean.scores' : 'clean.scores.same', { a: num(a, 1), b: num(b, 1) })}
       </p>
       <div className="actions">
-        <button type="button" className="btn" disabled={s.busy !== null || project.clean !== null} onClick={() => void saveCleanData()}>
-          {t('clean.use')}
-        </button>
+        {project.clean ? (
+          <Link className="btn" to={`/p/${project.slug}/analysis`}>{t('clean.next')}</Link>
+        ) : (
+          <button type="button" className="btn" disabled={s.busy !== null} onClick={() => void saveCleanData()}>
+            {t('clean.use')}
+          </button>
+        )}
         <button type="button" className="text-btn" disabled={s.busy !== null} aria-expanded={shown !== null} onClick={() => void toggle().catch(() => undefined)}>
           {t(shown ? 'clean.hide' : gap ? 'clean.missing' : 'clean.rows')}
         </button>
@@ -86,8 +90,7 @@ export function Clean({ project }: { project: Project }) {
       </div>
       {project.clean && (
         <p className="note" role="status">
-          {place === 'device' ? t('clean.saved.device') : t('clean.saved', { slug: project.slug, file: project.clean.file })}.{' '}
-          {t('clean.saved.next')}
+          {place === 'device' ? t('clean.saved.device') : t('clean.saved', { slug: project.slug, file: project.clean.file })}.
         </p>
       )}
       {project.clean && place === 'device' && (

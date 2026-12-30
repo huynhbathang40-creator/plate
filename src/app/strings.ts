@@ -113,6 +113,7 @@ const S = {
   'busy.clean': ['Đang làm sạch…', 'Cleaning…'],
   'busy.save': ['Đang lưu…', 'Saving…'],
 
+  'err.analysis': ['Không tính được phép so sánh này. Hãy chọn số đo hoặc nhóm khác.', 'This comparison could not be calculated. Choose another measure or group.'],
   'err.type': ['Plate chưa đọc được loại file này. Hãy dùng CSV, TSV, TXT, XLSX, XLSM hoặc JSON.', 'Plate cannot read this type of file. Use CSV, TSV, TXT, XLSX, XLSM or JSON.'],
   'err.old_excel': [
     'File Excel này là định dạng cũ hoặc có mật khẩu. Hãy mở bằng Excel hoặc Numbers, bỏ mật khẩu, rồi lưu lại thành .xlsx.',
@@ -168,7 +169,7 @@ const S = {
   'clean.saved': ['Đã lưu dữ liệu sạch vào projects/{slug}/data/clean/{file}', 'Clean data saved to projects/{slug}/data/clean/{file}'],
   'clean.saved.device': ['Đã lưu dữ liệu sạch trên thiết bị này', 'Clean data saved on this device'],
   'clean.download': ['Tải file CSV sạch', 'Download clean CSV'],
-  'clean.saved.next': ['Màn hình Phân tích chưa có trong bản này.', 'The Analysis screen is not in this version yet.'],
+  'clean.next': ['Phân tích', 'Analyse'],
   'clean.retry': ['Thử lại', 'Try again'],
   'clean.nodata': ['Dự án chưa có dữ liệu.', 'This project has no data yet.'],
   'clean.cells': ['{n} ô đã đổi', '{n} cells changed'],
@@ -209,6 +210,66 @@ const S = {
   'ask.number.space': ['1 234,56 (dấu cách ngăn hàng nghìn)', '1 234,56 (space for thousands)'],
   'ask.number.apostrophe': ["1'234.56 (dấu nháy ngăn hàng nghìn)", "1'234.56 (apostrophe for thousands)"],
   'ask.next': ['Tiếp tục', 'Continue'],
+
+  'an.needsclean': ['Hãy làm sạch dữ liệu trước', 'Clean the data first'],
+  'an.nogroups': ['File này không có cột nào để chia nhóm', 'This file has no column to group by'],
+  'an.nogroups.body': ['Cần một cột chữ có từ 2 đến 60 giá trị, ví dụ khu vực hoặc loại sản phẩm.', 'It needs a text column with 2 to 60 different values, such as region or product type.'],
+  'an.next': ['Xem dashboard', 'See the dashboard'],
+  'an.measure': ['Đo', 'Measure'],
+  'an.threshold': ['Ngưỡng', 'Above'],
+  'an.by': ['So sánh theo', 'Compare by'],
+  'an.focus': ['Chỉ xem', 'Only look at'],
+  'an.focus.none': ['Toàn bộ dữ liệu', 'All data'],
+  'an.focus.pick': ['Chọn một giá trị', 'Choose a value'],
+  'an.opt.count': ['Số dòng', 'Number of rows'],
+  'an.opt.sum': ['Tổng {column}', 'Total {column}'],
+  'an.opt.avg': ['Trung bình {column}', 'Average {column}'],
+  'an.opt.share_above': ['Tỷ lệ dòng có {column} trên ngưỡng', 'Share of rows with {column} above a limit'],
+  'an.is.count': ['Số dòng', 'Number of rows'],
+  'an.is.sum': ['Tổng {column}', 'Total {column}'],
+  'an.is.avg': ['Trung bình {column}', 'Average {column}'],
+  'an.is.share_above': ['Tỷ lệ có {column} trên {threshold}', 'Share with {column} above {threshold}'],
+  'an.chart': ['{measure} theo {by}', '{measure} by {by}'],
+  'an.head.count': ['{top} có nhiều dòng nhất: {value}', '{top} has the most rows: {value}'],
+  'an.head.sum': ['{top} chiếm {value} tổng {column}', '{top} makes up {value} of total {column}'],
+  'an.head.avg': ['{top} có {column} trung bình cao nhất: {value}', '{top} has the highest average {column}: {value}'],
+  'an.head.share_above': ['{top} cao nhất: {value} có {column} trên {threshold}', '{top} is highest: {value} have {column} above {threshold}'],
+  'an.lead': ['Tính trên {n} dòng. Tổng của mọi nhóm là {total}.', 'Based on {n} rows. All groups together: {total}.'],
+  'an.lead.relative': ['Tính trên {n} dòng có số liệu. Mức chung của mọi nhóm là {total}.', 'Based on {n} rows with a value. All groups together: {total}.'],
+  'an.lead.all': ['Cùng nhóm này trong toàn bộ dữ liệu là {all}.', 'The same group in all data: {all}.'],
+  'an.all': ['Toàn bộ dữ liệu', 'All data'],
+  'an.blank': ['(trống)', '(empty)'],
+  'an.empty': ['Không có dòng nào khớp với lựa chọn này', 'No rows match this choice'],
+  'an.few': ['chỉ {n} dòng, dễ sai lệch', 'only {n} rows, easily skewed'],
+  'an.cut': ['Hiển thị {n} trên {total} nhóm.', 'Showing {n} of {total} groups.'],
+  'an.why': ['Số liệu cho biết khác nhau ở đâu, chưa cho biết vì sao.', 'The numbers show where groups differ, not why.'],
+  'an.trail': ['Con số này từ đâu ra?', 'Where does this number come from?'],
+  'an.trail.file': ['File gốc', 'Original file'],
+  'an.trail.rows': ['{file}, {rows} dòng', '{file}, {rows} rows'],
+  'an.trail.clean': ['{n} bước, còn {rows} dòng', '{n} steps, {rows} rows left'],
+  'an.trail.filter': ['Lọc', 'Filter'],
+  'an.trail.has': ['có {column}', 'has {column}'],
+  'an.trail.formula': ['Công thức', 'Formula'],
+  'an.rows': ['{n} dòng', '{n} rows'],
+  'an.formula.count': ['Đếm số dòng', 'Count the rows'],
+  'an.formula.sum': ['Cộng {column} của {n} dòng', 'Add up {column} over {n} rows'],
+  'an.formula.avg': ['Cộng {column} rồi chia cho {n}', 'Add up {column}, then divide by {n}'],
+  'an.formula.share_above': ['Số dòng có {column} trên {threshold} chia cho {n}', 'Rows with {column} above {threshold}, divided by {n}'],
+  'an.sql': ['Xem câu lệnh SQL', 'Show the SQL'],
+  'an.facts': ['Plate còn nhận thấy', 'Plate also noticed'],
+
+  'dash.answer': ['Câu trả lời', 'The answer'],
+  'dash.answer.change': ['Đổi phép so sánh', 'Change this comparison'],
+  'dash.edit': ['Chỉnh dashboard', 'Edit dashboard'],
+  'dash.done': ['Xong', 'Done'],
+  'dash.edit.help': ['Mọi thay đổi được lưu ngay vào dự án.', 'Every change is saved to the project right away.'],
+  'dash.kpi.n': ['Con số {n}', 'Number {n}'],
+  'dash.add': ['Thêm biểu đồ', 'Add chart'],
+  'dash.reset': ['Về bản Plate gợi ý', 'Back to the suggested dashboard'],
+  'dash.up': ['Lên', 'Move up'],
+  'dash.down': ['Xuống', 'Move down'],
+  'dash.remove': ['Bỏ', 'Remove'],
+  'dash.noCharts': ['Chưa có biểu đồ nào.', 'No charts yet.'],
 } as const satisfies Record<string, readonly [string, string]>;
 
 export type Key = keyof typeof S;
@@ -221,7 +282,9 @@ const saved = (): Lang => {
   }
 };
 const lang = createStore<{ lang: Lang }>({ lang: saved() });
-const apply = () => (document.documentElement.lang = lang.get().lang);
+const apply = () => {
+  if (typeof document !== 'undefined') document.documentElement.lang = lang.get().lang;
+};
 apply();
 
 export function toggleLang(): void {

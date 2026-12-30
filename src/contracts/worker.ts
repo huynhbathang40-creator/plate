@@ -5,6 +5,7 @@
 // `buildKit`, as the user's own download. Bytes are transferred, never copied.
 import { z } from 'zod';
 import { aggregateResultSchema, dashboardSpecSchema, filterStateSchema } from './dashboard.ts';
+import { analysisSchema, compareResultSchema } from './analysis.ts';
 import { insightFactSchema } from './insight.ts';
 import { kitManifestSchema, kitNameSchema } from './kit.ts';
 import { profileSchema } from './profile.ts';
@@ -161,6 +162,12 @@ export const workerMethods = {
   aggregate: {
     params: z.object({ spec: dashboardSpecSchema, filters: filterStateSchema.nullable() }).strict(),
     result: aggregateResultSchema,
+  },
+  /** Plate: the Analysis screen. */
+  compare: { params: analysisSchema, result: compareResultSchema },
+  columnValues: {
+    params: z.object({ column }).strict(),
+    result: z.object({ values: z.array(z.string()).max(300) }).strict(),
   },
   insightFacts: {
     params: z.object({ spec: dashboardSpecSchema }).strict(),

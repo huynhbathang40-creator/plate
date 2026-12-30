@@ -16,7 +16,7 @@ export function formatNumber(
 export function formatCompact(n: number, locale: ChartLocale): string {
   return new Intl.NumberFormat(tag(locale), {
     notation: 'compact',
-    maximumFractionDigits: 1,
+    maximumFractionDigits: Math.abs(n) < 10 ? 2 : 1, // 1.03 and 1.01 must not both read 1
   }).format(n);
 }
 

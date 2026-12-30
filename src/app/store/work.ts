@@ -1,7 +1,9 @@
 // The open project: its file in the engine, the cleaning recipe and what the screens show. The folder is the source of
 // truth; this only mirrors it, so opening a project always rebuilds the same state from its files.
 import type { Profile } from '../../contracts/profile.ts';
-import type { Project } from '../../contracts/project.ts';
+import type { Analysis } from '../../contracts/analysis.ts';
+import type { DashboardSpec } from '../../contracts/dashboard.ts';
+import { PROJECT_STEPS, type Project, type ProjectStep } from '../../contracts/project.ts';
 import type { Recipe } from '../../contracts/recipe.ts';
 import type { WorkerResult } from '../../contracts/worker.ts';
 import { healthConfig } from '../../engine/config/index.ts';
@@ -17,7 +19,7 @@ import { createStore } from './observable.ts';
 import * as files from './project-files.ts';
 
 export type WorkError =
-  | { kind: 'type' | 'old_excel' | 'json_shape' | 'empty' | 'unreadable' | 'memory' | 'raw_missing' | 'clean' | 'save' | 'not_found' }
+  | { kind: 'analysis' | 'type' | 'old_excel' | 'json_shape' | 'empty' | 'unreadable' | 'memory' | 'raw_missing' | 'clean' | 'save' | 'not_found' }
   | { kind: 'too_large'; size: number; limit: number };
 export type Question = { kind: 'date' | 'number'; column: string; candidates: readonly string[] };
 export type AppliedSteps = WorkerResult<'applyRecipe'>['steps'];
@@ -32,6 +34,8 @@ export interface WorkState {
   cleanProfile: Profile | null;
   recipe: Recipe | null;
   steps: AppliedSteps;
+  /** Changes with the cleaned table, so charts and comparisons calculate again. */
+  version: number;
   undone: boolean;
   questions: Question[];
   /** A workbook with several sheets waits for a choice. */
@@ -47,6 +51,7 @@ const EMPTY: WorkState = {
   cleanProfile: null,
   recipe: null,
   steps: [],
+  version: 0,
   undone: false,
   questions: [],
   sheets: null,
@@ -85,7 +90,9 @@ async function save(patch: Partial<Project>): Promise<void> {
   if (!p) return;
   const project = { ...p, ...patch, updated: now() };
   await files.writeProject(root(), project);
-  work.set({ project });
+  // Merge, because the person may have made another choice while this was being written.
+  const latest = work.get().project;
+  if (latest?.slug === p.slug) work.set({ project: { ...latest, ...patch, updated: project.updated } });
   await refresh();
 }
 
@@ -117,9 +124,10 @@ async function read(file: File, load: NonNullable<Project['data']>['load'] | nul
   return { load: l, rows: loaded.rows, columns: loaded.columns.length, profile: await engine.profile({ step: 0 }) };
 }
 
+let runs = 0;
 async function run(recipe: Recipe): Promise<void> {
   const applied = await engine.applyRecipe({ recipe });
-  work.set({ recipe: withEffectiveSteps(recipe, applied), steps: applied.steps, cleanProfile: applied.profile });
+  work.set({ recipe: withEffectiveSteps(recipe, applied), steps: applied.steps, cleanProfile: applied.profile, version: ++runs });
 }
 
 export const cancelSheets = () => work.set({ sheets: null });
@@ -192,6 +200,7 @@ export async function pickFile(file: File, sheet: string | null = null): Promise
     await save({
       step: 'data',
       clean: null,
+      analysis: null,
       data: { file: name, size: file.size, rows: r.rows, columns: r.columns, score: r.profile.health.score, load: r.load },
     });
     if (mine !== turn) return false;
@@ -260,7 +269,9 @@ export const startClean = (): Promise<void> =>
         ],
       });
     }
-    await run(r.recipe);
+    // The dashboard belongs to the same file, so cleaning again keeps it.
+    const board = work.get().recipe?.dashboard;
+    await run(board ? { ...r.recipe, dashboard: board } : r.recipe);
     work.set({ questions: [], undone: false });
     await keep();
   });
@@ -291,6 +302,43 @@ export const useCleanData = (): Promise<void> =>
     await files.writeClean(root(), slug, file, out.bytes);
     await save({ step: 'analysis', clean: { file, rows: out.rows, columns: out.columns, score: cleanProfile.health.score } });
   });
+
+/** Moves the project forward when a screen is reached; never back. */
+export async function reachStep(step: ProjectStep): Promise<void> {
+  const p = work.get().project;
+  if (p?.clean && PROJECT_STEPS.indexOf(step) > PROJECT_STEPS.indexOf(p.step)) await quietly(() => save({ step }));
+}
+
+/** Small choices are saved as they are made, one after another so the last one wins. */
+let saving: Promise<void> = Promise.resolve();
+function quietly(job: () => Promise<void>): Promise<void> {
+  const mine = turn;
+  saving = saving.then(async () => {
+    if (mine !== turn) return;
+    try {
+      await job();
+    } catch {
+      if (mine === turn) work.set({ error: { kind: 'save' } });
+    }
+  });
+  return saving;
+}
+
+export function saveAnalysis(analysis: Analysis): Promise<void> {
+  const p = work.get().project;
+  if (p) work.set({ project: { ...p, analysis } });
+  return quietly(() => save({}));
+}
+
+export function saveDashboard(dashboard: DashboardSpec): Promise<void> {
+  const { recipe, slug } = work.get();
+  if (!recipe || !slug) return Promise.resolve();
+  work.set({ recipe: { ...recipe, dashboard } });
+  return quietly(async () => {
+    await files.writeRecipe(root(), slug, work.get().recipe);
+    await save({});
+  });
+}
 
 /** The saved clean file, for browsers where the person cannot open the folder. */
 export async function cleanFile(): Promise<File | null> {

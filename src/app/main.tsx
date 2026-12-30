@@ -6,7 +6,9 @@ import { StrictMode, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, Navigate, Route, Routes, useParams } from 'react-router';
 import { ErrorNote, Header } from './parts.tsx';
+import { Analysis } from './screens/Analysis.tsx';
 import { Clean } from './screens/Clean.tsx';
+import { Dashboard } from './screens/Dashboard.tsx';
 import { Data } from './screens/Data.tsx';
 import { Folder } from './screens/Folder.tsx';
 import { Projects } from './screens/Projects.tsx';
@@ -16,7 +18,7 @@ import { useStore } from './store/observable.ts';
 import { dismissFileError, openProject, work } from './store/work.ts';
 import { useText } from './strings.ts';
 
-function ProjectScreen({ step }: { step: 'question' | 'data' | 'clean' }) {
+function ProjectScreen({ step }: { step: 'question' | 'data' | 'clean' | 'analysis' | 'dashboard' }) {
   const slug = useParams().slug ?? '';
   const s = useStore(work);
   const { t } = useText();
@@ -34,6 +36,8 @@ function ProjectScreen({ step }: { step: 'question' | 'data' | 'clean' }) {
         {project && step === 'question' && <Question key={slug} project={project} />}
         {project && step === 'data' && <Data key={slug} project={project} />}
         {project && step === 'clean' && <Clean key={slug} project={project} />}
+        {project && step === 'analysis' && <Analysis key={slug} project={project} />}
+        {project && step === 'dashboard' && <Dashboard key={slug} project={project} />}
       </main>
     </>
   );
@@ -56,6 +60,8 @@ function App() {
       <Route path="/p/:slug/question" element={<ProjectScreen step="question" />} />
       <Route path="/p/:slug/data" element={<ProjectScreen step="data" />} />
       <Route path="/p/:slug/clean" element={<ProjectScreen step="clean" />} />
+      <Route path="/p/:slug/analysis" element={<ProjectScreen step="analysis" />} />
+      <Route path="/p/:slug/dashboard" element={<ProjectScreen step="dashboard" />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

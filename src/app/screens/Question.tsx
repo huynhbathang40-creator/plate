@@ -57,7 +57,7 @@ export function Question({ project }: { project?: Project }) {
     if (project) return setState((await editQuestion(base)) ? 'saved' : 'idle');
     const now = new Date().toISOString();
     try {
-      const ok = await createProject(root(), { plate_project: 1, slug, ...base, created: now, updated: now, step: 'data', data: null, clean: null });
+      const ok = await createProject(root(), { plate_project: 1, slug, ...base, created: now, updated: now, step: 'data', data: null, clean: null, analysis: null });
       if (!ok) {
         setTaken(slug);
         setState('idle');

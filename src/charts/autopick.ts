@@ -21,6 +21,12 @@ const HISTOGRAM_BINS = 20;
 const SCATTER_SAMPLE = 5000;
 const PRIMARY_NAME = /revenue|sales|amount|doanh\s*thu|value/i;
 
+/** Rates, ratios, scores and prices: adding them up means nothing, so they are averaged. */
+export const isRate = (name: string) =>
+  /(^|[^a-z])(rate|ratio|percent|pct|percentage|share|index|score|avg|average|mean|median|price|age|temp|temperature|rating|margin)([^a-z]|$)|%|tỷ lệ|tỉ lệ|trung bình|điểm|đơn giá|tuổi/i.test(
+    name.replace(/([a-z])([A-Z])/g, '$1 $2'),
+  );
+
 const present = (c: PickColumn) => Math.max(0, c.count - c.missing);
 /** Estimated total: mean x non-missing cells (the profile keeps the mean, not the sum). */
 const sumOf = (c: PickColumn) => (c.mean ?? 0) * present(c);
@@ -30,7 +36,8 @@ export const isPartToWhole = (c: PickColumn) => c.min !== null && Number(c.min) 
 /** Primary measure: a name like revenue|sales|amount|doanh thu|value, else the highest sum, then the fewest nulls. */
 export function pickPrimaryMeasure(measures: readonly PickColumn[]): PickColumn | null {
   const named = measures.filter((c) => PRIMARY_NAME.test(c.name));
-  const pool = named.length > 0 ? named : measures;
+  const additive = measures.filter((c) => !isRate(c.name));
+  const pool = named.length > 0 ? named : additive.length > 0 ? additive : measures;
   return (
     [...pool].sort(
       (a, b) => sumOf(b) - sumOf(a) || a.missing - b.missing || a.name.localeCompare(b.name),
@@ -43,7 +50,8 @@ export function pickPrimaryDate(columns: readonly PickColumn[]): PickColumn | nu
   const rank = (c: PickColumn) => (c.semantic_type === 'date' ? 0 : 1);
   return (
     columns
-      .filter((c) => c.semantic_type === 'date' || c.semantic_type === 'year')
+      // One date for the whole file is a label, not a time axis.
+      .filter((c) => (c.semantic_type === 'date' || c.semantic_type === 'year') && (c.min === null || c.min !== c.max))
       .sort(
         (a, b) =>
           rank(a) - rank(b) || a.missing - b.missing || b.distinct_approx - a.distinct_approx,
@@ -111,7 +119,7 @@ export function pickGrain(date: Pick<PickColumn, 'semantic_type' | 'min' | 'max'
   return 'year';
 }
 
-const sum = (column: string): Measure => ({ agg: 'sum', column });
+const sum = (column: string): Measure => ({ agg: isRate(column) ? 'avg' : 'sum', column });
 const COUNT: Measure = { agg: 'count', column: null };
 
 export function buildDashboardSpec(columns: readonly PickColumn[]): DashboardSpec {
@@ -136,6 +144,7 @@ export function buildDashboardSpec(columns: readonly PickColumn[]): DashboardSpe
         { id: 'average', measure: { agg: 'avg', column: primary.name } },
       ]
     : [{ id: 'rows', measure: COUNT }];
+  if (primary && isRate(primary.name)) kpis.shift(); // its average is already there
   if (second) kpis.push({ id: 'second', measure: sum(second.name) });
   else if (cats[0])
     kpis.push({ id: 'distinct', measure: { agg: 'count_distinct', column: cats[0].name } });
@@ -189,7 +198,7 @@ export function buildDashboardSpec(columns: readonly PickColumn[]): DashboardSpe
       measure,
       category: highCard.name,
       limit: TOP_N,
-      other: true,
+      other: false, // with thousands of names, the rest would dwarf the ten bars
     });
   if (primary && !date)
     panels.push({

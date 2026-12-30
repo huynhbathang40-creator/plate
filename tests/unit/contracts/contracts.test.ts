@@ -48,6 +48,7 @@ describe('src/contracts stays importable by Functions (ADR 0001)', () => {
       .filter((f) => f.endsWith('.ts'))
       .sort();
     expect(files).toEqual([
+      'analysis.ts',
       'dashboard.ts',
       'health-config.ts',
       'insight-rules.ts',
@@ -717,6 +718,8 @@ describe('worker RPC (ADR 0002)', () => {
     expect([...WORKER_METHODS].sort()).toEqual(
       [
         'aggregate',
+        'compare',
+        'columnValues',
         'applyRecipe',
         'buildKit',
         'checkSchema',

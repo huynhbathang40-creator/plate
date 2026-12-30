@@ -1,6 +1,6 @@
 # Plate
 
-Turns a data file into a finished portfolio project. This version has three steps: question, data and cleaning.
+Turns a data file into a finished portfolio project. This version has five steps: question, data, cleaning, analysis and dashboard.
 
 ## Run it on the MacBook
 

@@ -5,6 +5,8 @@ import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { gapsByColumn, headline, problems } from '../../../src/app/lib/headline.ts';
+import { suggestAnalysis } from '../../../src/app/lib/analysis.ts';
+import { buildDashboardSpec } from '../../../src/charts/autopick.ts';
 import { withoutStep } from '../../../src/app/lib/undo.ts';
 import { healthConfig } from '../../../src/engine/config/index.ts';
 import { buildAutoCleanRecipe } from '../../../src/engine/recipe/autoclean.ts';
@@ -57,6 +59,33 @@ describe('CMS readmissions file', () => {
     const fl = scored.filter((r) => r[at('State')] === 'FL');
     expect([scored.length, fl.length]).toEqual([11_720, 771]);
     expect([above(scored).toFixed(1), above(fl).toFixed(1)]).toEqual(['48.1', '57.5']);
+
+    // The published answer: heart failure first in Florida.
+    const cleaned = applied.profile.columns;
+    const first = suggestAnalysis(cleaned);
+    expect(first).toEqual({ agg: 'share_above', column: 'Excess Readmission Ratio', threshold: 1, by: 'Measure Name', focus: null });
+    const r = await e.call('compare', { ...first!, focus: { column: 'State', value: 'FL' } });
+    const pct = (x: number | null) => ((x ?? 0) * 100).toFixed(1);
+    expect(r.groups.map((g) => [g.label, pct(g.value), g.n, pct(g.all_value)])).toEqual([
+      ['READM-30-HF-HRRP', '67.1', 161, '48.9'],
+      ['READM-30-AMI-HRRP', '64.8', 128, '49.7'],
+      ['READM-30-HIP-KNEE-HRRP', '52.5', 99, '47.9'],
+      ['READM-30-PN-HRRP', '52.4', 164, '46.8'],
+      ['READM-30-CABG-HRRP', '52.3', 65, '49.9'],
+      ['READM-30-COPD-HRRP', '51.9', 154, '47.2'],
+    ]);
+    expect([pct(r.total.value), r.total.n, pct(r.total.all_value), r.total.all_n]).toEqual(['57.5', 771, '48.1', 11_720]);
+    for (const a of [
+      { agg: 'count', column: null }, { agg: 'sum', column: 'Number of Discharges' }, { agg: 'avg', column: 'Excess Readmission Ratio' },
+    ] as const) {
+      const x = await e.call('compare', { ...a, threshold: null, by: 'Measure Name', focus: null });
+      expect(x.groups).toHaveLength(6);
+      expect(x.total.value).toBe(x.total.all_value);
+    }
+    expect((await e.call('columnValues', { column: 'State' })).values).toContain('FL');
+    const spec = buildDashboardSpec(cleaned);
+    const board = await e.call('aggregate', { spec, filters: null });
+    expect(board.panels.map((p) => p.rows.length > 0)).toEqual(spec.panels.map(() => true));
 
     // Undo one step of each kind on its own: the rest still runs and no row is lost.
     const recipe = withEffectiveSteps(built.recipe, applied);

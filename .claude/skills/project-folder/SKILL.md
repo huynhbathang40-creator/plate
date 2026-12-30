@@ -7,10 +7,10 @@ description: "The layout of one Plate portfolio project: which file holds what, 
 
 ```text
 projects/<slug>/
-  project.json          written by the app: question, decision maker, domain, current step, file facts
+  project.json          written by the app: question, decision maker, domain, current step, file facts, chosen comparison
   brief.md              question, decision maker, stakeholders, scope, limits, user stories
   kpis.json             KPI definitions and values
-  recipe.json           cleaning steps, written by the app
+  recipe.json           cleaning steps and the dashboard layout, written by the app
   data/raw/             original files: never edited, never on GitHub
   data/clean/           cleaned files: on GitHub only if the source data is public
   analysis/             scripts that run again from data/raw/

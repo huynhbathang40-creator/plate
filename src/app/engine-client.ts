@@ -51,6 +51,8 @@ const METHODS: readonly WorkerMethod[] = [
   'exportClean',
   'goToStep',
   'aggregate',
+  'compare',
+  'columnValues',
   'insightFacts',
   'buildKit',
   'dispose',

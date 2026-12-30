@@ -1,5 +1,6 @@
 // project.json: what the app knows about one project folder. It holds no rows of data, so it may go to GitHub.
 import { z } from 'zod';
+import { analysisSchema } from './analysis.ts';
 
 export const PROJECT_STEPS = ['question', 'data', 'clean', 'analysis', 'dashboard', 'check', 'done'] as const;
 export type ProjectStep = (typeof PROJECT_STEPS)[number];
@@ -40,6 +41,8 @@ export const projectSchema = z
       .strict()
       .nullable(),
     clean: z.object({ file: fileNameSchema, rows: count, columns: count, score }).strict().nullable(),
+    /** The comparison on the Analysis screen. */
+    analysis: analysisSchema.nullable().default(null),
   })
   .strict();
 export type Project = z.infer<typeof projectSchema>;

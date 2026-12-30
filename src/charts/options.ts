@@ -26,10 +26,10 @@ export function chartHeight(panel: Panel, data: PanelData): number {
   }
 }
 
-function base(ctx: ChartContext): EChartsCoreOption {
+function base(ctx: ChartContext, patterns = false): EChartsCoreOption {
   return {
     animation: !ctx.reducedMotion,
-    aria: { enabled: true, label: { description: ctx.summary }, decal: { show: true } },
+    aria: { enabled: true, label: { description: ctx.summary }, decal: { show: patterns } },
     grid: { left: 8, right: 16, top: 16, bottom: 8 },
     tooltip: { confine: true },
   };
@@ -43,6 +43,7 @@ function bars(
   const name = ctx.labels.measure(panel.measure);
   return {
     ...base(ctx),
+    grid: { left: 8, right: 48, top: 16, bottom: 8 }, // room for the number after the longest bar
     dataset: { source: data.rows },
     tooltip: {
       confine: true,
@@ -51,11 +52,15 @@ function bars(
       valueFormatter: (v: unknown) =>
         num(v) === null ? '' : formatNumber(v as number, ctx.locale),
     },
-    xAxis: { type: 'value', axisLabel: { formatter: (v: number) => formatCompact(v, ctx.locale) } },
+    xAxis: {
+      type: 'value',
+      splitNumber: 4,
+      axisLabel: { hideOverlap: true, formatter: (v: number) => formatCompact(v, ctx.locale) },
+    },
     yAxis: {
       type: 'category',
       inverse: true,
-      axisLabel: { width: 96, overflow: 'truncate' },
+      axisLabel: { width: 150, overflow: 'truncate' },
     },
     series: [
       {
@@ -67,7 +72,7 @@ function bars(
           position: 'right',
           formatter: (p: { value: unknown[] }) => formatCompact(Number(p.value[1]), ctx.locale),
         },
-        itemStyle: { borderRadius: [0, 4, 4, 0] },
+        itemStyle: { borderRadius: 0 },
         emphasis: { focus: 'self' },
       },
     ],
@@ -80,7 +85,7 @@ function donut(
   ctx: ChartContext,
 ): EChartsCoreOption {
   return {
-    ...base(ctx),
+    ...base(ctx, true),
     dataset: { source: data.rows },
     tooltip: {
       confine: true,
@@ -180,7 +185,7 @@ function categoryTime(
   const stacked = panel.chart === 'stacked_bar';
   const label = (v: string) => formatBucket(v, panel.grain, ctx.locale);
   return {
-    ...base(ctx),
+    ...base(ctx, true),
     grid: { left: 8, right: 16, top: 40, bottom: buckets.length > 12 ? 48 : 8 },
     dataset: {
       source: [['bucket', ...categories], ...buckets.map((b, i) => [b, ...(matrix[i] ?? [])])],

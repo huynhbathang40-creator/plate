@@ -24,7 +24,7 @@ type ColType = PanelOut['columns'][number]['type'];
 const DATE_TYPE = /^(DATE|TIMESTAMP)/;
 const INT_LIKE = /^(U?(TINY|SMALL|BIG|HUGE)?INT(EGER)?|DECIMAL|DOUBLE|FLOAT|REAL)/;
 
-class Scope {
+export class Scope {
   readonly byName: Map<string, ColMeta>;
   constructor(
     readonly table: string,

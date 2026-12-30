@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { PROJECT_STEPS, type Project } from '../contracts/project.ts';
-import type { WorkError } from './store/work.ts';
+import { useStore } from './store/observable.ts';
+import { work, type WorkError } from './store/work.ts';
 import { toggleLang, useText } from './strings.ts';
 
-const READY = ['question', 'data', 'clean'] as const;
+const READY = ['question', 'data', 'clean', 'analysis', 'dashboard'] as const;
 /** The screen that shows a project: steps without a screen yet open the last one that has it. */
-export const screenOf = (step: Project['step']): string => (READY as readonly string[]).includes(step) ? step : 'clean';
+export const screenOf = (step: Project['step']): string => (READY as readonly string[]).includes(step) ? step : 'dashboard';
 
 export function Header({ project, current }: { project?: Project; current?: Project['step'] }) {
   const { t } = useText();
@@ -69,4 +70,20 @@ export function ErrorNote({ error, children }: { error: WorkError; children?: Re
 export function useDomain(): (d: string) => string {
   const { t } = useText();
   return (d) => (d === 'healthcare' || d === 'finance' ? t(`domain.${d}`) : d);
+}
+
+/** Analysis and Dashboard need a cleaned table; while a project opens there is only a status line. */
+export function NeedsClean({ project }: { project: Project }) {
+  const { t } = useText();
+  const { busy, error } = useStore(work);
+  if (busy) return <p role="status">{t(`busy.${busy}`)}</p>;
+  return (
+    <>
+      {error && <ErrorNote error={error} />}
+      <h1>{t('an.needsclean')}</h1>
+      <div className="actions">
+        <Link className="btn" to={`/p/${project.slug}/${project.data ? 'clean' : 'data'}`}>{t(project.data ? 'data.clean' : 'data.title')}</Link>
+      </div>
+    </>
+  );
 }

@@ -21,3 +21,4 @@ Viktor's decisions. They override every other file. Add new rows; never rewrite 
 | D15 | 2026-12-30 | The app runs from the MacBook with `node start.mjs` (localhost only). Its security policy blocks requests to any other address. |
 | D16 | 2026-12-30 | Viktor wants many file types. Plate reads CSV, TSV, TXT, XLSX, XLSM, JSON and JSON Lines. Excel uses Plate's own small reader (`src/engine/ingest/xlsx.ts`, values only) instead of SheetJS 0.18.5, which has known vulnerabilities and now only writes test workbooks. |
 | D17 | 2026-12-30 | Viktor wants Plate on GitHub so he can use it on the MacBook and the iPhone. This replaces D7. GitHub Pages serves the app; projects are never uploaded and do not sync between devices. |
+| D18 | 2026-12-30 | Analysis and Dashboard work like Mise, plus: a comparison that answers the project's question, the source of every number, and a dashboard Viktor can edit. Rates and ratios are averaged, never added up. |

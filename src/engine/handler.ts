@@ -20,6 +20,7 @@ import { aggregate } from './methods/aggregate.ts';
 import { applyRecipe } from './methods/applyRecipe.ts';
 import { buildKit } from './methods/buildKit.ts';
 import { checkSchema } from './methods/checkSchema.ts';
+import { columnValues, compare } from './methods/compare.ts';
 import { dispose } from './methods/dispose.ts';
 import { exportClean } from './methods/exportClean.ts';
 import { goToStep } from './methods/goToStep.ts';
@@ -47,6 +48,8 @@ export const methodTable: Table = {
   exportClean,
   goToStep,
   aggregate,
+  compare,
+  columnValues,
   insightFacts,
   buildKit,
   dispose,
