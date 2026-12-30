@@ -8,7 +8,7 @@ import type { Project } from '../../contracts/project.ts';
 import { selectFacts } from '../../insights/select.ts';
 import { renderTemplate } from '../../insights/templates/index.ts';
 import { engine } from '../engine-client.ts';
-import { currentAnalysis, focusColumns, groupColumns, measureColumns } from '../lib/analysis.ts';
+import { currentAnalysis, focusColumns, groupColumns, measureColumns, yesNoColumns } from '../lib/analysis.ts';
 import { ErrorNote, NeedsClean } from '../parts.tsx';
 import { useStore } from '../store/observable.ts';
 import { reachStep, saveAnalysis, work } from '../store/work.ts';
@@ -121,6 +121,7 @@ function Controls({ cols, spec }: { cols: readonly ColumnProfile[]; spec: Spec }
   const measures = measureColumns(cols);
   const options = [
     { key: 'count', label: t('an.opt.count') },
+    ...yesNoColumns(cols).map((c) => ({ key: `share_yes:${c.name}`, label: t('an.opt.share_yes', { column: c.name }) })),
     ...measures.flatMap((c) => [
       ...(isRate(c.name) ? [] : [{ key: `sum:${c.name}`, label: t('an.opt.sum', { column: c.name }) }]),
       { key: `avg:${c.name}`, label: t('an.opt.avg', { column: c.name }) },

@@ -289,3 +289,17 @@ test('analysis and dashboard: the published Florida answer, then edit, reload an
     await page.screenshot({ path: `test-results/${step}-390.png`, fullPage: true });
   }
 });
+
+test('a finance file with row numbers and yes/no columns gets a default rate', async ({ page }) => {
+  await create(page, 'loans');
+  const row = (i: number) => `${i},${i % (i % 2 ? 9 : 5) === 0 ? 'Yes' : 'No'},${i % 2 ? 'No' : 'Yes'},${(i * 7.123456789) % 2000}`;
+  await upload(page, csv('loans.csv', ['Column1,default,student,balance', ...Array.from({ length: 900 }, (_, i) => row(i + 1))].join('\n')));
+  await page.getByRole('main').getByRole('link', { name: 'Làm sạch' }).click({ timeout: 30_000 });
+  await page.getByRole('button', { name: 'Dùng dữ liệu này' }).click({ timeout: 30_000 });
+  await page.getByRole('main').getByRole('link', { name: 'Phân tích' }).click({ timeout: 30_000 });
+  // 90 of 450 students, 50 of 450 others.
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('student = Yes cao nhất: 20,0% có default = Yes', { timeout: 30_000 });
+  await page.getByRole('link', { name: 'Xem dashboard' }).click();
+  await expect(page.locator('.dash-panel').first()).toBeVisible();
+  await expect(page.getByText(/Column1/)).toHaveCount(0);
+});

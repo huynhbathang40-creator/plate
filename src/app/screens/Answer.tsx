@@ -26,7 +26,7 @@ export function useAnswer(spec: Spec) {
   // While a new choice is being calculated the old answer stays, with its own labels.
   const shown = load?.spec ?? spec;
   const data = load?.data ?? null;
-  const share = shown.agg === 'share_above';
+  const share = shown.agg === 'share_above' || shown.agg === 'share_yes';
   const relative = share || shown.agg === 'avg';
   const fmt = (v: number | null) => (v === null ? '–' : share ? pct(v) : num(v, Number.isInteger(v) || Math.abs(v) >= 1000 ? 0 : 2));
   const name = (l: string | null) => l ?? t('an.blank');
@@ -38,12 +38,17 @@ export function useAnswer(spec: Spec) {
   const scale = Math.max(1e-9, ...groups.flatMap((g) => [Math.abs(g.value ?? 0), shown.focus && relative ? Math.abs(g.all_value ?? 0) : 0]));
   const measure = t(`an.is.${shown.agg}` as Key, { column: col, threshold });
 
+  // Naming a winner would mislead when every group shows the same number.
+  const level = relative && solid.length > 1 && fmt(solid[0]!.value) === fmt(solid[solid.length - 1]!.value);
   const headline = !top
     ? t('an.empty')
+    : level
+    ? t('an.head.level', { by: shown.by, value: fmt(top.value), measure })
     : t(`an.head.${shown.agg}` as Key, {
-        top: name(top.label),
+        top: shown.agg !== 'share_yes' && /^(yes|no|true|false|0|1|có|không)$/i.test(top.label ?? '') ? `${shown.by} = ${top.label}` : name(top.label),
         value: shown.agg === 'sum' && data!.total.value ? pct((top.value ?? 0) / data!.total.value) : fmt(top.value),
         column: col,
+        by: shown.by,
         threshold,
       });
 

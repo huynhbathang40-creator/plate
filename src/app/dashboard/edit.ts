@@ -1,5 +1,5 @@
 // Changing the dashboard: a chart is "a measure by a column", and the column decides the kind of chart. Pure functions.
-import { isRate, pickGrain, type PickColumn } from '../../charts/autopick.ts';
+import { isMeasure, isRate, isRowNumber, pickGrain, type PickColumn } from '../../charts/autopick.ts';
 import type { DashboardSpec, Measure, Panel } from '../../contracts/dashboard.ts';
 
 export const MAX_PANELS = 12;
@@ -10,7 +10,7 @@ export function measureOptions(cols: readonly PickColumn[]): Measure[] {
   return [
     { agg: 'count', column: null },
     ...cols
-      .filter((c) => c.semantic_type === 'measure')
+      .filter(isMeasure)
       .flatMap((c): Measure[] => [
         ...(isRate(c.name) ? [] : [{ agg: 'sum' as const, column: c.name }]),
         { agg: 'avg', column: c.name },
@@ -19,7 +19,7 @@ export function measureOptions(cols: readonly PickColumn[]): Measure[] {
 }
 
 export const byOptions = (cols: readonly PickColumn[]): PickColumn[] =>
-  cols.filter((c) => !['measure', 'id'].includes(c.semantic_type) && c.distinct_approx >= 2);
+  cols.filter((c) => !['measure', 'id'].includes(c.semantic_type) && c.distinct_approx >= 2 && !isRowNumber(c));
 
 export function makePanel(id: string, measure: Measure, by: PickColumn): Panel {
   if (by.semantic_type === 'date' || by.semantic_type === 'year')

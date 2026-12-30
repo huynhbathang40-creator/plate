@@ -36,7 +36,7 @@ export function KpiCard({
     <li className="dash-kpi">
       <p className="dash-kpi-label">{label}</p>
       <p className="dash-kpi-value">
-        {value === null ? t('dash.kpi.na') : formatNumber(value, locale)}
+        {value === null ? t('dash.kpi.na') : formatNumber(value, locale, { maximumFractionDigits: Math.abs(value) >= 1000 ? 0 : 2 })}
       </p>
       {d ? (
         <p className="dash-kpi-delta">

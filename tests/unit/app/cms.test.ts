@@ -82,6 +82,7 @@ describe('CMS readmissions file', () => {
       expect(x.groups).toHaveLength(6);
       expect(x.total.value).toBe(x.total.all_value);
     }
+    expect((await e.call('compare', { agg: 'share_yes', column: 'State', threshold: null, by: 'Measure Name', focus: null })).total).toMatchObject({ n: 18_330, value: 0 });
     expect((await e.call('columnValues', { column: 'State' })).values).toContain('FL');
     const spec = buildDashboardSpec(cleaned);
     const board = await e.call('aggregate', { spec, filters: null });

@@ -27,6 +27,16 @@ export const isRate = (name: string) =>
     name.replace(/([a-z])([A-Z])/g, '$1 $2'),
   );
 
+/** A column that only numbers the rows (1, 2, 3...): whole numbers without gaps, as many as there are rows. */
+export function isRowNumber(c: PickColumn): boolean {
+  const [lo, hi, n] = [Number(c.min), Number(c.max), c.count - c.missing];
+  return (
+    c.min !== null && c.max !== null && c.missing === 0 && n >= 10 && (lo === 0 || lo === 1) && hi - lo + 1 === n &&
+    c.distinct_approx >= 0.7 * n && Math.abs((c.mean ?? 0) - (lo + hi) / 2) < 1e-6
+  );
+}
+export const isMeasure = (c: PickColumn): boolean => c.semantic_type === 'measure' && !isRowNumber(c);
+
 const present = (c: PickColumn) => Math.max(0, c.count - c.missing);
 /** Estimated total: mean x non-missing cells (the profile keeps the mean, not the sum). */
 const sumOf = (c: PickColumn) => (c.mean ?? 0) * present(c);
@@ -123,7 +133,7 @@ const sum = (column: string): Measure => ({ agg: isRate(column) ? 'avg' : 'sum',
 const COUNT: Measure = { agg: 'count', column: null };
 
 export function buildDashboardSpec(columns: readonly PickColumn[]): DashboardSpec {
-  const measures = columns.filter((c) => c.semantic_type === 'measure');
+  const measures = columns.filter(isMeasure);
   const primary = pickPrimaryMeasure(measures);
   const second =
     measures
@@ -163,6 +173,17 @@ export function buildDashboardSpec(columns: readonly PickColumn[]): DashboardSpe
       chart:
         c.distinct_approx <= DONUT_MAX && partToWhole && measure.agg === 'sum' ? 'donut' : 'bar',
       measure,
+      category: c.name,
+    }),
+  );
+  // Yes/No columns split the data too. The two sides are rarely the same size, so averages are compared, not totals.
+  const sides = cats.length > 0 ? [] : columns.filter((c) => c.semantic_type === 'boolean' && c.distinct_approx === 2).slice(0, 2);
+  sides.forEach((c, i) =>
+    panels.push({
+      id: `side-${i + 1}`,
+      kind: 'breakdown',
+      chart: 'bar',
+      measure: primary ? { agg: 'avg', column: primary.name } : COUNT,
       category: c.name,
     }),
   );
@@ -222,6 +243,6 @@ export function buildDashboardSpec(columns: readonly PickColumn[]): DashboardSpe
     mise_dashboard: 1,
     kpis: kpis.slice(0, 4),
     panels: panels.slice(0, 12),
-    filters: { date: date?.name ?? null, categories: cats.map((c) => c.name) },
+    filters: { date: date?.name ?? null, categories: [...cats, ...sides].map((c) => c.name) },
   });
 }

@@ -18,7 +18,8 @@ async function assets(request) {
 async function page(request) {
   const cache = await caches.open(CACHE);
   try {
-    const res = await fetch(request);
+    // GitHub Pages lets browsers keep a page for ten minutes; `no-cache` asks the server every time.
+    const res = await fetch(request.url, { cache: 'no-cache' });
     if (res.status !== 200) return res;
     const old = await cache.match('page');
     const text = await res.clone().text();

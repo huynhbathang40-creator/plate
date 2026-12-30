@@ -185,6 +185,9 @@ function Steps({ steps, busy }: { steps: AppliedSteps; busy: boolean }) {
   );
 }
 
+/** Long decimals are cut to four places on screen; the file keeps every digit. */
+const plain = (v: string | number | boolean) => String(v).replace(/^(-?\d+)\.(\d+)$/, (_, i: string, d: string) => i + `.${d.slice(0, 4)}`.replace(/\.?0+$/, ''));
+
 function PreviewTable({ data }: { data: Preview }) {
   const { t } = useText();
   // Column 0 is the engine's own row number.
@@ -200,7 +203,7 @@ function PreviewTable({ data }: { data: Preview }) {
           <tbody>
             {data.rows.map((row) => (
               <tr key={String(row[0])}>
-                {row.slice(1).map((v, i) => <td key={i}>{v === null ? <i>{t('clean.empty')}</i> : String(v)}</td>)}
+                {row.slice(1).map((v, i) => <td key={i}>{v === null ? <i>{t('clean.empty')}</i> : plain(v)}</td>)}
               </tr>
             ))}
           </tbody>

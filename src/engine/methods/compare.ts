@@ -1,6 +1,6 @@
 // Plate: the Analysis screen. One grouped query gives every group, the total, and the same figures for all data.
 import type { DashboardSpec } from '../../contracts/dashboard.ts';
-import { MAX_GROUPS } from '../../contracts/analysis.ts';
+import { MAX_GROUPS, YES } from '../../contracts/analysis.ts';
 import type { WorkerParams, WorkerResult } from '../../contracts/worker.ts';
 import { lit } from '../../gen/sql/index.ts';
 import type { Row } from '../duckdb.ts';
@@ -18,12 +18,18 @@ async function scope(ctx: MethodContext): Promise<Scope> {
 
 export async function compare(ctx: MethodContext, p: WorkerParams<'compare'>): Promise<WorkerResult<'compare'>> {
   const s = await scope(ctx);
-  const v = p.column === null ? 'NULL::DOUBLE' : s.num(p.column);
+  const v =
+    p.column === null
+      ? 'NULL::DOUBLE'
+      : p.agg === 'share_yes'
+        ? `CASE WHEN lower(trim(${s.cat(p.column)})) IN (${YES.map(lit).join(', ')}) THEN 1.0::DOUBLE WHEN ${s.cat(p.column)} IS NOT NULL THEN 0 END`
+        : s.num(p.column);
   const focus = p.focus ? `${s.cat(p.focus.column)} IS NOT DISTINCT FROM ${lit(p.focus.value)}` : 'true';
   const value = {
     count: 'count(*)::DOUBLE',
     sum: 'sum(v)',
     avg: 'avg(v)',
+    share_yes: 'avg(v)',
     share_above: `avg(CASE WHEN v > ${Number(p.threshold)} THEN 1.0::DOUBLE ELSE 0 END)`,
   }[p.agg];
   // FILTER belongs right after the aggregate; the cast of count(*) follows it.

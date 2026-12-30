@@ -3,13 +3,15 @@
 import { z } from 'zod';
 
 const column = z.string().min(1).max(256);
-export const COMPARE_AGGS = ['count', 'sum', 'avg', 'share_above'] as const;
+/** Words that mean yes in a two-value column, in lower case. */
+export const YES = ['yes', 'y', 'true', 't', '1', 'có'];
+export const COMPARE_AGGS = ['count', 'sum', 'avg', 'share_above', 'share_yes'] as const;
 
 export const analysisSchema = z
   .object({
     agg: z.enum(COMPARE_AGGS),
     column: column.nullable(),
-    /** Only for `share_above`: the share of rows whose value is above this. */
+    /** `share_yes`: the share of rows where a yes/no column says yes. `threshold` is only for `share_above`: the share of rows whose value is above this. */
     threshold: z.number().finite().nullable(),
     by: column,
     focus: z.object({ column, value: z.string().max(512) }).strict().nullable(),
