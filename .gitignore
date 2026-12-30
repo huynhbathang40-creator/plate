@@ -1,0 +1,20 @@
+# Projects stay on the MacBook: finished ones are published separately, after Viktor approves the files
+projects/*
+!projects/.gitkeep
+
+# Raw data never goes to GitHub (decision D6)
+projects/*/data/raw/
+# Cleaned data stays local unless Viktor confirms that the source is public
+projects/*/data/clean/
+projects/*/dashboard/*.csv
+projects/*/dashboard/*.twbx
+projects/*/dashboard/*.hyper
+
+.env
+.env.*
+node_modules/
+dist/
+.DS_Store
+
+test-results/
+playwright-report/

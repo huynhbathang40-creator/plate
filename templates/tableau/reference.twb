@@ -1,0 +1,2049 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20263.26.1221.2048                               -->
+<workbook original-version='18.1' source-build='2026.3.6 (20263.26.1221.2048)' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <ParameterAction />
+    <ParameterActionClearSelection />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <VConnDownstreamExtractsWithWarnings />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences />
+  <style>
+    <style-rule element='animation'>
+      <format attr='animation-on' value='ao-off' />
+    </style-rule>
+  </style>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column alias='Florida' caption='Select State' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;FL&quot;'>
+        <calculation class='tableau' formula='&quot;FL&quot;' />
+        <aliases>
+          <alias key='&quot;AK&quot;' value='Alaska' />
+          <alias key='&quot;AL&quot;' value='Alabama' />
+          <alias key='&quot;AR&quot;' value='Arkansas' />
+          <alias key='&quot;AZ&quot;' value='Arizona' />
+          <alias key='&quot;CA&quot;' value='California' />
+          <alias key='&quot;CO&quot;' value='Colorado' />
+          <alias key='&quot;CT&quot;' value='Connecticut' />
+          <alias key='&quot;DC&quot;' value='Washington DC' />
+          <alias key='&quot;DE&quot;' value='Delaware' />
+          <alias key='&quot;FL&quot;' value='Florida' />
+          <alias key='&quot;GA&quot;' value='Georgia' />
+          <alias key='&quot;HI&quot;' value='Hawaii' />
+          <alias key='&quot;IA&quot;' value='Iowa' />
+          <alias key='&quot;ID&quot;' value='Idaho' />
+          <alias key='&quot;IL&quot;' value='Illinois' />
+          <alias key='&quot;IN&quot;' value='Indiana' />
+          <alias key='&quot;KS&quot;' value='Kansas' />
+          <alias key='&quot;KY&quot;' value='Kentucky' />
+          <alias key='&quot;LA&quot;' value='Louisiana' />
+          <alias key='&quot;MA&quot;' value='Massachusetts' />
+          <alias key='&quot;MD&quot;' value='Maryland' />
+          <alias key='&quot;ME&quot;' value='Maine' />
+          <alias key='&quot;MI&quot;' value='Michigan' />
+          <alias key='&quot;MN&quot;' value='Minnesota' />
+          <alias key='&quot;MO&quot;' value='Missouri' />
+          <alias key='&quot;MS&quot;' value='Mississippi' />
+          <alias key='&quot;MT&quot;' value='Montana' />
+          <alias key='&quot;NC&quot;' value='North Carolina' />
+          <alias key='&quot;ND&quot;' value='North Dakota' />
+          <alias key='&quot;NE&quot;' value='Nebraska' />
+          <alias key='&quot;NH&quot;' value='New Hampshire' />
+          <alias key='&quot;NJ&quot;' value='New Jersey' />
+          <alias key='&quot;NM&quot;' value='New Mexico' />
+          <alias key='&quot;NV&quot;' value='Nevada' />
+          <alias key='&quot;NY&quot;' value='New York' />
+          <alias key='&quot;OH&quot;' value='Ohio' />
+          <alias key='&quot;OK&quot;' value='Oklahoma' />
+          <alias key='&quot;OR&quot;' value='Oregon' />
+          <alias key='&quot;PA&quot;' value='Pennsylvania' />
+          <alias key='&quot;RI&quot;' value='Rhode Island' />
+          <alias key='&quot;SC&quot;' value='South Carolina' />
+          <alias key='&quot;SD&quot;' value='South Dakota' />
+          <alias key='&quot;TN&quot;' value='Tennessee' />
+          <alias key='&quot;TX&quot;' value='Texas' />
+          <alias key='&quot;UT&quot;' value='Utah' />
+          <alias key='&quot;VA&quot;' value='Virginia' />
+          <alias key='&quot;VT&quot;' value='Vermont' />
+          <alias key='&quot;WA&quot;' value='Washington' />
+          <alias key='&quot;WI&quot;' value='Wisconsin' />
+          <alias key='&quot;WV&quot;' value='West Virginia' />
+          <alias key='&quot;WY&quot;' value='Wyoming' />
+        </aliases>
+        <members>
+          <member alias='Alabama' value='&quot;AL&quot;' />
+          <member alias='Alaska' value='&quot;AK&quot;' />
+          <member alias='Arizona' value='&quot;AZ&quot;' />
+          <member alias='Arkansas' value='&quot;AR&quot;' />
+          <member alias='California' value='&quot;CA&quot;' />
+          <member alias='Colorado' value='&quot;CO&quot;' />
+          <member alias='Connecticut' value='&quot;CT&quot;' />
+          <member alias='Delaware' value='&quot;DE&quot;' />
+          <member alias='Florida' value='&quot;FL&quot;' />
+          <member alias='Georgia' value='&quot;GA&quot;' />
+          <member alias='Hawaii' value='&quot;HI&quot;' />
+          <member alias='Idaho' value='&quot;ID&quot;' />
+          <member alias='Illinois' value='&quot;IL&quot;' />
+          <member alias='Indiana' value='&quot;IN&quot;' />
+          <member alias='Iowa' value='&quot;IA&quot;' />
+          <member alias='Kansas' value='&quot;KS&quot;' />
+          <member alias='Kentucky' value='&quot;KY&quot;' />
+          <member alias='Louisiana' value='&quot;LA&quot;' />
+          <member alias='Maine' value='&quot;ME&quot;' />
+          <member alias='Maryland' value='&quot;MD&quot;' />
+          <member alias='Massachusetts' value='&quot;MA&quot;' />
+          <member alias='Michigan' value='&quot;MI&quot;' />
+          <member alias='Minnesota' value='&quot;MN&quot;' />
+          <member alias='Mississippi' value='&quot;MS&quot;' />
+          <member alias='Missouri' value='&quot;MO&quot;' />
+          <member alias='Montana' value='&quot;MT&quot;' />
+          <member alias='Nebraska' value='&quot;NE&quot;' />
+          <member alias='Nevada' value='&quot;NV&quot;' />
+          <member alias='New Hampshire' value='&quot;NH&quot;' />
+          <member alias='New Jersey' value='&quot;NJ&quot;' />
+          <member alias='New Mexico' value='&quot;NM&quot;' />
+          <member alias='New York' value='&quot;NY&quot;' />
+          <member alias='North Carolina' value='&quot;NC&quot;' />
+          <member alias='North Dakota' value='&quot;ND&quot;' />
+          <member alias='Ohio' value='&quot;OH&quot;' />
+          <member alias='Oklahoma' value='&quot;OK&quot;' />
+          <member alias='Oregon' value='&quot;OR&quot;' />
+          <member alias='Pennsylvania' value='&quot;PA&quot;' />
+          <member alias='Rhode Island' value='&quot;RI&quot;' />
+          <member alias='South Carolina' value='&quot;SC&quot;' />
+          <member alias='South Dakota' value='&quot;SD&quot;' />
+          <member alias='Tennessee' value='&quot;TN&quot;' />
+          <member alias='Texas' value='&quot;TX&quot;' />
+          <member alias='Utah' value='&quot;UT&quot;' />
+          <member alias='Vermont' value='&quot;VT&quot;' />
+          <member alias='Virginia' value='&quot;VA&quot;' />
+          <member alias='Washington' value='&quot;WA&quot;' />
+          <member alias='Washington DC' value='&quot;DC&quot;' />
+          <member alias='West Virginia' value='&quot;WV&quot;' />
+          <member alias='Wisconsin' value='&quot;WI&quot;' />
+          <member alias='Wyoming' value='&quot;WY&quot;' />
+        </members>
+      </column>
+      <column alias='All conditions' caption='Select Condition' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;All conditions&quot;'>
+        <calculation class='tableau' formula='&quot;All conditions&quot;' />
+        <aliases>
+          <alias key='&quot;All conditions&quot;' value='All conditions' />
+          <alias key='&quot;Bypass surgery&quot;' value='Bypass surgery' />
+          <alias key='&quot;COPD&quot;' value='COPD' />
+          <alias key='&quot;Heart attack&quot;' value='Heart attack' />
+          <alias key='&quot;Heart failure&quot;' value='Heart failure' />
+          <alias key='&quot;Hip or knee replacement&quot;' value='Hip or knee replacement' />
+          <alias key='&quot;Pneumonia&quot;' value='Pneumonia' />
+        </aliases>
+        <members>
+          <member alias='All conditions' value='&quot;All conditions&quot;' />
+          <member alias='Bypass surgery' value='&quot;Bypass surgery&quot;' />
+          <member alias='COPD' value='&quot;COPD&quot;' />
+          <member alias='Heart attack' value='&quot;Heart attack&quot;' />
+          <member alias='Heart failure' value='&quot;Heart failure&quot;' />
+          <member alias='Hip or knee replacement' value='&quot;Hip or knee replacement&quot;' />
+          <member alias='Pneumonia' value='&quot;Pneumonia&quot;' />
+        </members>
+      </column>
+      <column caption='Selected Hospital' datatype='string' name='[Parameter 3]' param-domain-type='any' role='measure' type='nominal' value='&quot;ADVENTHEALTH ORLANDO (100007)&quot;'>
+        <calculation class='tableau' formula='&quot;ADVENTHEALTH ORLANDO (100007)&quot;' />
+      </column>
+    </datasource>
+    <datasource caption='CMS readmissions FY 2026' inline='true' name='federated.hrrp2026' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='hrrp_fy2026_clean' name='textscan.hrrp1'>
+            <connection class='textscan' directory='/var/folders/by/qf8bcy451cq179x73srb56wm0000gn/T/tableau-temp/3153493129/Data/hrrp' workgroup-auth-mode='as-is' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.hrrp1' name='hrrp_fy2026_clean.csv' table='[hrrp_fy2026_clean#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name='facility_id' ordinal='0' />
+            <column datatype='string' name='facility_name' ordinal='1' />
+            <column datatype='string' name='state' ordinal='2' />
+            <column datatype='string' name='condition' ordinal='3' />
+            <column datatype='integer' name='discharges' ordinal='4' />
+            <column datatype='real' name='excess_ratio' ordinal='5' />
+            <column datatype='real' name='predicted_rate' ordinal='6' />
+            <column datatype='real' name='expected_rate' ordinal='7' />
+            <column datatype='real' name='est_excess' ordinal='8' />
+            <column datatype='date' name='period_start' ordinal='9' />
+            <column datatype='date' name='period_end' ordinal='10' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Migrated Data' datatype='table' name='[__tableau_internal_object_id__].[Migrated Data]' role='measure' type='quantitative' />
+      <column caption='State Average Ratio' datatype='real' default-format='n0.000' name='[c_avg]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='{ FIXED [state], [condition] : AVG([excess_ratio]) }' />
+      </column>
+      <column caption='State Estimated Excess' datatype='real' default-format='n#,##0' name='[c_ex]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM(IF [state] = [Parameters].[Parameter 1] THEN [est_excess] END)' />
+      </column>
+      <column caption='Above 1.0 Flag' datatype='integer' name='[c_flag]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF [excess_ratio] &gt; 1 THEN 1&#10;ELSEIF NOT ISNULL([excess_ratio]) THEN 0&#10;END' />
+      </column>
+      <column caption='Hospital' datatype='string' name='[c_hosp]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[facility_name] + &quot; (&quot; + [facility_id] + &quot;)&quot;' />
+      </column>
+      <column caption='Is Selected State' datatype='boolean' name='[c_instate]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[state] = [Parameters].[Parameter 1]' />
+      </column>
+      <column caption='Is Selected Hospital' datatype='boolean' name='[c_ishosp]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[c_hosp] = [Parameters].[Parameter 3]' />
+      </column>
+      <column caption='Ratio' datatype='string' name='[c_lab]' role='measure' type='nominal'>
+        <calculation class='tableau' formula='IFNULL(STR(ROUND(AVG([excess_ratio]), 2)), &quot;Not reported&quot;)' />
+      </column>
+      <column caption='Published Scores' datatype='integer' default-format='n#,##0' name='[c_n]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='COUNT([excess_ratio])' />
+      </column>
+      <column caption='Hospitals Scored' datatype='integer' default-format='n#,##0' name='[c_nh]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='COUNTD(IF [state] = [Parameters].[Parameter 1] AND NOT ISNULL([excess_ratio]) THEN [facility_id] END)' />
+      </column>
+      <column caption='Share' datatype='string' name='[c_plab]' role='measure' type='nominal'>
+        <calculation class='tableau' formula='IFNULL(STR(ROUND(100 * [c_st], 1)) + &quot;%&quot;, &quot;Not reported&quot;)' />
+      </column>
+      <column caption='Selected Excess' datatype='real' default-format='n#,##0.0' name='[c_sel]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF [state] = [Parameters].[Parameter 1]&#10;AND ([Parameters].[Parameter 2] = &quot;All conditions&quot; OR [condition] = [Parameters].[Parameter 2])&#10;THEN [est_excess] END' />
+      </column>
+      <column caption='State % Above 1.0' datatype='real' default-format='p0.0%' name='[c_st]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM(IF [state] = [Parameters].[Parameter 1] THEN [c_flag] END)&#10;/ COUNT(IF [state] = [Parameters].[Parameter 1] THEN [excess_ratio] END)' />
+      </column>
+      <column caption='US % Above 1.0' datatype='real' default-format='p0.0%' name='[c_us]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([c_flag]) / COUNT([excess_ratio])' />
+      </column>
+      <column caption='Condition' datatype='string' name='[condition]' role='dimension' type='nominal' />
+      <column caption='Discharges' datatype='integer' name='[discharges]' role='measure' type='quantitative' />
+      <column caption='Estimated Excess' datatype='real' name='[est_excess]' role='measure' type='quantitative' />
+      <column caption='Excess Ratio' datatype='real' default-format='n0.000' name='[excess_ratio]' role='measure' type='quantitative' />
+      <column caption='Expected Rate' datatype='real' name='[expected_rate]' role='measure' type='quantitative' />
+      <column caption='Facility ID' datatype='string' name='[facility_id]' role='dimension' type='nominal' />
+      <column caption='Facility Name' datatype='string' name='[facility_name]' role='dimension' type='nominal' />
+      <column caption='Period End' datatype='date' name='[period_end]' role='dimension' type='ordinal' />
+      <column caption='Period Start' datatype='date' name='[period_start]' role='dimension' type='ordinal' />
+      <column caption='Predicted Rate' datatype='real' name='[predicted_rate]' role='measure' type='quantitative' />
+      <column caption='State' datatype='string' name='[state]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+      <column-instance column='[c_instate]' derivation='None' name='[none:c_instate:nk]' pivot='key' type='nominal' />
+      <extract count='-1' enabled='true' object-id='Migrated Data' units='records' user-specific='false'>
+        <connection authentication='auth-none' author-locale='en_US' class='hyper' dbname='Data/Extracts/federated_hrrp2026.hyper' default-settings='hyper' schema='Extract' tablename='Extract' update-time='12/30/2026 02:50:00 PM'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>facility_id</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[facility_id]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>facility_id</remote-alias>
+              <ordinal>0</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4187</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>facility_name</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[facility_name]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>facility_name</remote-alias>
+              <ordinal>1</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4094</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>state</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[state]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>state</remote-alias>
+              <ordinal>2</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>55</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>condition</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[condition]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>condition</remote-alias>
+              <ordinal>3</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>6</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='binary' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>discharges</remote-name>
+              <remote-type>3</remote-type>
+              <local-name>[discharges]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>discharges</remote-alias>
+              <ordinal>4</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1021</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>excess_ratio</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[excess_ratio]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>excess_ratio</remote-alias>
+              <ordinal>5</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2909</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>predicted_rate</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[predicted_rate]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>predicted_rate</remote-alias>
+              <ordinal>6</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>12389</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>expected_rate</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[expected_rate]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>expected_rate</remote-alias>
+              <ordinal>7</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>13481</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>est_excess</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[est_excess]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>est_excess</remote-alias>
+              <ordinal>8</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2508</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>period_start</remote-name>
+              <remote-type>133</remote-type>
+              <local-name>[period_start]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>period_start</remote-alias>
+              <ordinal>9</ordinal>
+              <local-type>date</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>period_end</remote-name>
+              <remote-type>133</remote-type>
+              <local-name>[period_end]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>period_end</remote-alias>
+              <ordinal>10</ordinal>
+              <local-type>date</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field='[none:c_instate:nk]' type='palette'>
+            <map to='#1f5f8b'>
+              <bucket>true</bucket>
+            </map>
+            <map to='#c9d1d9'>
+              <bucket>false</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column alias='Florida' caption='Select State' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;FL&quot;'>
+          <calculation class='tableau' formula='&quot;FL&quot;' />
+          <aliases>
+            <alias key='&quot;AK&quot;' value='Alaska' />
+            <alias key='&quot;AL&quot;' value='Alabama' />
+            <alias key='&quot;AR&quot;' value='Arkansas' />
+            <alias key='&quot;AZ&quot;' value='Arizona' />
+            <alias key='&quot;CA&quot;' value='California' />
+            <alias key='&quot;CO&quot;' value='Colorado' />
+            <alias key='&quot;CT&quot;' value='Connecticut' />
+            <alias key='&quot;DC&quot;' value='Washington DC' />
+            <alias key='&quot;DE&quot;' value='Delaware' />
+            <alias key='&quot;FL&quot;' value='Florida' />
+            <alias key='&quot;GA&quot;' value='Georgia' />
+            <alias key='&quot;HI&quot;' value='Hawaii' />
+            <alias key='&quot;IA&quot;' value='Iowa' />
+            <alias key='&quot;ID&quot;' value='Idaho' />
+            <alias key='&quot;IL&quot;' value='Illinois' />
+            <alias key='&quot;IN&quot;' value='Indiana' />
+            <alias key='&quot;KS&quot;' value='Kansas' />
+            <alias key='&quot;KY&quot;' value='Kentucky' />
+            <alias key='&quot;LA&quot;' value='Louisiana' />
+            <alias key='&quot;MA&quot;' value='Massachusetts' />
+            <alias key='&quot;MD&quot;' value='Maryland' />
+            <alias key='&quot;ME&quot;' value='Maine' />
+            <alias key='&quot;MI&quot;' value='Michigan' />
+            <alias key='&quot;MN&quot;' value='Minnesota' />
+            <alias key='&quot;MO&quot;' value='Missouri' />
+            <alias key='&quot;MS&quot;' value='Mississippi' />
+            <alias key='&quot;MT&quot;' value='Montana' />
+            <alias key='&quot;NC&quot;' value='North Carolina' />
+            <alias key='&quot;ND&quot;' value='North Dakota' />
+            <alias key='&quot;NE&quot;' value='Nebraska' />
+            <alias key='&quot;NH&quot;' value='New Hampshire' />
+            <alias key='&quot;NJ&quot;' value='New Jersey' />
+            <alias key='&quot;NM&quot;' value='New Mexico' />
+            <alias key='&quot;NV&quot;' value='Nevada' />
+            <alias key='&quot;NY&quot;' value='New York' />
+            <alias key='&quot;OH&quot;' value='Ohio' />
+            <alias key='&quot;OK&quot;' value='Oklahoma' />
+            <alias key='&quot;OR&quot;' value='Oregon' />
+            <alias key='&quot;PA&quot;' value='Pennsylvania' />
+            <alias key='&quot;RI&quot;' value='Rhode Island' />
+            <alias key='&quot;SC&quot;' value='South Carolina' />
+            <alias key='&quot;SD&quot;' value='South Dakota' />
+            <alias key='&quot;TN&quot;' value='Tennessee' />
+            <alias key='&quot;TX&quot;' value='Texas' />
+            <alias key='&quot;UT&quot;' value='Utah' />
+            <alias key='&quot;VA&quot;' value='Virginia' />
+            <alias key='&quot;VT&quot;' value='Vermont' />
+            <alias key='&quot;WA&quot;' value='Washington' />
+            <alias key='&quot;WI&quot;' value='Wisconsin' />
+            <alias key='&quot;WV&quot;' value='West Virginia' />
+            <alias key='&quot;WY&quot;' value='Wyoming' />
+          </aliases>
+        </column>
+        <column alias='All conditions' caption='Select Condition' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;All conditions&quot;'>
+          <calculation class='tableau' formula='&quot;All conditions&quot;' />
+          <aliases>
+            <alias key='&quot;All conditions&quot;' value='All conditions' />
+            <alias key='&quot;Bypass surgery&quot;' value='Bypass surgery' />
+            <alias key='&quot;COPD&quot;' value='COPD' />
+            <alias key='&quot;Heart attack&quot;' value='Heart attack' />
+            <alias key='&quot;Heart failure&quot;' value='Heart failure' />
+            <alias key='&quot;Hip or knee replacement&quot;' value='Hip or knee replacement' />
+            <alias key='&quot;Pneumonia&quot;' value='Pneumonia' />
+          </aliases>
+        </column>
+        <column caption='Selected Hospital' datatype='string' name='[Parameter 3]' param-domain-type='any' role='measure' type='nominal' value='&quot;ADVENTHEALTH ORLANDO (100007)&quot;'>
+          <calculation class='tableau' formula='&quot;ADVENTHEALTH ORLANDO (100007)&quot;' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='Migrated Data' id='Migrated Data'>
+            <properties context=''>
+              <relation connection='textscan.hrrp1' name='hrrp_fy2026_clean.csv' table='[hrrp_fy2026_clean#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='string' name='facility_id' ordinal='0' />
+                  <column datatype='string' name='facility_name' ordinal='1' />
+                  <column datatype='string' name='state' ordinal='2' />
+                  <column datatype='string' name='condition' ordinal='3' />
+                  <column datatype='integer' name='discharges' ordinal='4' />
+                  <column datatype='real' name='excess_ratio' ordinal='5' />
+                  <column datatype='real' name='predicted_rate' ordinal='6' />
+                  <column datatype='real' name='expected_rate' ordinal='7' />
+                  <column datatype='real' name='est_excess' ordinal='8' />
+                  <column datatype='date' name='period_start' ordinal='9' />
+                  <column datatype='date' name='period_end' ordinal='10' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Extract' table='[Extract].[Extract]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <actions>
+    <edit-parameter-action caption='Pick a hospital' name='[Action1_HOSP]'>
+      <activation type='on-select' />
+      <source dashboard='Hospital Readmissions' type='sheet' worksheet='Top hospitals' />
+      <agg-type type='attr' />
+      <clear-option type='do-nothing' value='i:1' />
+      <params>
+        <param name='source-field' value='[federated.hrrp2026].[none:c_hosp:nk]' />
+        <param name='target-parameter' value='[Parameters].[Parameter 3]' />
+      </params>
+    </edit-parameter-action>
+  </actions>
+  <worksheets>
+    <worksheet name='Conditions'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#22303c' fontsize='12'>Share of hospitals above 1.0 in </run>
+            <run bold='true' fontcolor='#1f5f8b' fontsize='12'>&lt;[Parameters].[Parameter 1]&gt;</run>
+            <run>Æ&#10;</run>
+            <run fontcolor='#5b6b79' fontsize='9'>Bar = selected state, orange dot = US</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='CMS readmissions FY 2026' name='federated.hrrp2026' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column alias='Florida' caption='Select State' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;FL&quot;'>
+              <calculation class='tableau' formula='&quot;FL&quot;' />
+              <aliases>
+                <alias key='&quot;AK&quot;' value='Alaska' />
+                <alias key='&quot;AL&quot;' value='Alabama' />
+                <alias key='&quot;AR&quot;' value='Arkansas' />
+                <alias key='&quot;AZ&quot;' value='Arizona' />
+                <alias key='&quot;CA&quot;' value='California' />
+                <alias key='&quot;CO&quot;' value='Colorado' />
+                <alias key='&quot;CT&quot;' value='Connecticut' />
+                <alias key='&quot;DC&quot;' value='Washington DC' />
+                <alias key='&quot;DE&quot;' value='Delaware' />
+                <alias key='&quot;FL&quot;' value='Florida' />
+                <alias key='&quot;GA&quot;' value='Georgia' />
+                <alias key='&quot;HI&quot;' value='Hawaii' />
+                <alias key='&quot;IA&quot;' value='Iowa' />
+                <alias key='&quot;ID&quot;' value='Idaho' />
+                <alias key='&quot;IL&quot;' value='Illinois' />
+                <alias key='&quot;IN&quot;' value='Indiana' />
+                <alias key='&quot;KS&quot;' value='Kansas' />
+                <alias key='&quot;KY&quot;' value='Kentucky' />
+                <alias key='&quot;LA&quot;' value='Louisiana' />
+                <alias key='&quot;MA&quot;' value='Massachusetts' />
+                <alias key='&quot;MD&quot;' value='Maryland' />
+                <alias key='&quot;ME&quot;' value='Maine' />
+                <alias key='&quot;MI&quot;' value='Michigan' />
+                <alias key='&quot;MN&quot;' value='Minnesota' />
+                <alias key='&quot;MO&quot;' value='Missouri' />
+                <alias key='&quot;MS&quot;' value='Mississippi' />
+                <alias key='&quot;MT&quot;' value='Montana' />
+                <alias key='&quot;NC&quot;' value='North Carolina' />
+                <alias key='&quot;ND&quot;' value='North Dakota' />
+                <alias key='&quot;NE&quot;' value='Nebraska' />
+                <alias key='&quot;NH&quot;' value='New Hampshire' />
+                <alias key='&quot;NJ&quot;' value='New Jersey' />
+                <alias key='&quot;NM&quot;' value='New Mexico' />
+                <alias key='&quot;NV&quot;' value='Nevada' />
+                <alias key='&quot;NY&quot;' value='New York' />
+                <alias key='&quot;OH&quot;' value='Ohio' />
+                <alias key='&quot;OK&quot;' value='Oklahoma' />
+                <alias key='&quot;OR&quot;' value='Oregon' />
+                <alias key='&quot;PA&quot;' value='Pennsylvania' />
+                <alias key='&quot;RI&quot;' value='Rhode Island' />
+                <alias key='&quot;SC&quot;' value='South Carolina' />
+                <alias key='&quot;SD&quot;' value='South Dakota' />
+                <alias key='&quot;TN&quot;' value='Tennessee' />
+                <alias key='&quot;TX&quot;' value='Texas' />
+                <alias key='&quot;UT&quot;' value='Utah' />
+                <alias key='&quot;VA&quot;' value='Virginia' />
+                <alias key='&quot;VT&quot;' value='Vermont' />
+                <alias key='&quot;WA&quot;' value='Washington' />
+                <alias key='&quot;WI&quot;' value='Wisconsin' />
+                <alias key='&quot;WV&quot;' value='West Virginia' />
+                <alias key='&quot;WY&quot;' value='Wyoming' />
+              </aliases>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.hrrp2026'>
+            <column caption='State Estimated Excess' datatype='real' default-format='n#,##0' name='[c_ex]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM(IF [state] = [Parameters].[Parameter 1] THEN [est_excess] END)' />
+            </column>
+            <column caption='Above 1.0 Flag' datatype='integer' name='[c_flag]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [excess_ratio] &gt; 1 THEN 1&#10;ELSEIF NOT ISNULL([excess_ratio]) THEN 0&#10;END' />
+            </column>
+            <column caption='Share' datatype='string' name='[c_plab]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='IFNULL(STR(ROUND(100 * [c_st], 1)) + &quot;%&quot;, &quot;Not reported&quot;)' />
+            </column>
+            <column caption='State % Above 1.0' datatype='real' default-format='p0.0%' name='[c_st]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM(IF [state] = [Parameters].[Parameter 1] THEN [c_flag] END)&#10;/ COUNT(IF [state] = [Parameters].[Parameter 1] THEN [excess_ratio] END)' />
+            </column>
+            <column caption='US % Above 1.0' datatype='real' default-format='p0.0%' name='[c_us]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([c_flag]) / COUNT([excess_ratio])' />
+            </column>
+            <column caption='Condition' datatype='string' name='[condition]' role='dimension' type='nominal' />
+            <column caption='Estimated Excess' datatype='real' name='[est_excess]' role='measure' type='quantitative' />
+            <column caption='Excess Ratio' datatype='real' default-format='n0.000' name='[excess_ratio]' role='measure' type='quantitative' />
+            <column-instance column='[condition]' derivation='None' name='[none:condition:nk]' pivot='key' type='nominal' />
+            <column caption='State' datatype='string' name='[state]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+            <column-instance column='[c_ex]' derivation='User' name='[usr:c_ex:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[c_plab]' derivation='User' name='[usr:c_plab:nk]' pivot='key' type='nominal' />
+            <column-instance column='[c_st]' derivation='User' name='[usr:c_st:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[c_us]' derivation='User' name='[usr:c_us:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <computed-sort column='[federated.hrrp2026].[none:condition:nk]' direction='DESC' using='[federated.hrrp2026].[usr:c_st:qk]' />
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='title' class='0' field='[federated.hrrp2026].[usr:c_st:qk]' scope='cols' value='Share of scored hospitals above 1.0' />
+            <encoding attr='space' class='0' field='[federated.hrrp2026].[usr:c_us:qk]' field-type='quantitative' fold='true' scope='cols' synchronized='true' type='space' />
+            <format attr='display' class='0' field='[federated.hrrp2026].[usr:c_us:qk]' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='line-visibility' scope='rows' value='off' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <tooltip column='[federated.hrrp2026].[usr:c_ex:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='false' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id='1' selection-relaxation-option='selection-relaxation-allow' x-axis-name='[federated.hrrp2026].[usr:c_st:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <tooltip column='[federated.hrrp2026].[usr:c_ex:qk]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run bold='true' fontcolor='#22303c' fontsize='10'><![CDATA[<[federated.hrrp2026].[none:condition:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#22303c' fontsize='9'>Selected state: </run>
+                <run bold='true' fontcolor='#22303c' fontsize='9'><![CDATA[<[federated.hrrp2026].[usr:c_st:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#22303c' fontsize='9'>US: </run>
+                <run bold='true' fontcolor='#22303c' fontsize='9'><![CDATA[<[federated.hrrp2026].[usr:c_us:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#22303c' fontsize='9'>State estimated excess: </run>
+                <run bold='true' fontcolor='#22303c' fontsize='9'><![CDATA[<[federated.hrrp2026].[usr:c_ex:qk]>]]></run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='false' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-color' value='#1f5f8b' />
+                <format attr='size' value='1.2' />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id='2' selection-relaxation-option='selection-relaxation-allow' x-axis-name='[federated.hrrp2026].[usr:c_us:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <encodings>
+              <tooltip column='[federated.hrrp2026].[usr:c_ex:qk]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run bold='true' fontcolor='#22303c' fontsize='10'><![CDATA[<[federated.hrrp2026].[none:condition:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#22303c' fontsize='9'>Selected state: </run>
+                <run bold='true' fontcolor='#22303c' fontsize='9'><![CDATA[<[federated.hrrp2026].[usr:c_st:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#22303c' fontsize='9'>US: </run>
+                <run bold='true' fontcolor='#22303c' fontsize='9'><![CDATA[<[federated.hrrp2026].[usr:c_us:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#22303c' fontsize='9'>State estimated excess: </run>
+                <run bold='true' fontcolor='#22303c' fontsize='9'><![CDATA[<[federated.hrrp2026].[usr:c_ex:qk]>]]></run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='false' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-color' value='#e07b39' />
+                <format attr='size' value='1.4' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.hrrp2026].[none:condition:nk] / [federated.hrrp2026].[usr:c_plab:nk])</rows>
+        <cols>([federated.hrrp2026].[usr:c_st:qk] + [federated.hrrp2026].[usr:c_us:qk])</cols>
+      </table>
+      <simple-id uuid='{7881D428-7DCB-41B3-B567-C0590ACEE1DB}' />
+    </worksheet>
+    <worksheet name='Hospital vs state'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#1f5f8b' fontsize='12'>&lt;[Parameters].[Parameter 3]&gt;</run>
+            <run>Æ&#10;</run>
+            <run fontcolor='#5b6b79' fontsize='9'>Blue = this hospital, orange = its state average. Click a hospital above to change it.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='CMS readmissions FY 2026' name='federated.hrrp2026' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Selected Hospital' datatype='string' name='[Parameter 3]' param-domain-type='any' role='measure' type='nominal' value='&quot;ADVENTHEALTH ORLANDO (100007)&quot;'>
+              <calculation class='tableau' formula='&quot;ADVENTHEALTH ORLANDO (100007)&quot;' />
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.hrrp2026'>
+            <column-instance column='[c_avg]' derivation='Avg' name='[avg:c_avg:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[excess_ratio]' derivation='Avg' name='[avg:excess_ratio:qk]' pivot='key' type='quantitative' />
+            <column caption='State Average Ratio' datatype='real' default-format='n0.000' name='[c_avg]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='{ FIXED [state], [condition] : AVG([excess_ratio]) }' />
+            </column>
+            <column caption='Hospital' datatype='string' name='[c_hosp]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[facility_name] + &quot; (&quot; + [facility_id] + &quot;)&quot;' />
+            </column>
+            <column caption='Is Selected Hospital' datatype='boolean' name='[c_ishosp]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[c_hosp] = [Parameters].[Parameter 3]' />
+            </column>
+            <column caption='Ratio' datatype='string' name='[c_lab]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='IFNULL(STR(ROUND(AVG([excess_ratio]), 2)), &quot;Not reported&quot;)' />
+            </column>
+            <column caption='Condition' datatype='string' name='[condition]' role='dimension' type='nominal' />
+            <column caption='Excess Ratio' datatype='real' default-format='n0.000' name='[excess_ratio]' role='measure' type='quantitative' />
+            <column caption='Facility ID' datatype='string' name='[facility_id]' role='dimension' type='nominal' />
+            <column caption='Facility Name' datatype='string' name='[facility_name]' role='dimension' type='nominal' />
+            <column-instance column='[c_ishosp]' derivation='None' name='[none:c_ishosp:nk]' pivot='key' type='nominal' />
+            <column-instance column='[condition]' derivation='None' name='[none:condition:nk]' pivot='key' type='nominal' />
+            <column caption='State' datatype='string' name='[state]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+            <column-instance column='[c_lab]' derivation='User' name='[usr:c_lab:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.hrrp2026].[none:c_ishosp:nk]'>
+            <groupfilter function='member' level='[none:c_ishosp:nk]' member='true' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.hrrp2026].[none:c_ishosp:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <encoding attr='space' class='0' field='[federated.hrrp2026].[avg:excess_ratio:qk]' field-type='quantitative' max='1.7' min='0.40000000000000002' range-type='fixed' scope='cols' type='space' />
+            <format attr='title' class='0' field='[federated.hrrp2026].[avg:excess_ratio:qk]' scope='cols' value='Excess readmission ratio' />
+            <encoding attr='space' class='0' field='[federated.hrrp2026].[avg:c_avg:qk]' field-type='quantitative' fold='true' scope='cols' synchronized='true' type='space' />
+            <format attr='display' class='0' field='[federated.hrrp2026].[avg:c_avg:qk]' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='false' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id='1' selection-relaxation-option='selection-relaxation-allow' x-axis-name='[federated.hrrp2026].[avg:excess_ratio:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <customized-tooltip>
+              <formatted-text>
+                <run bold='true' fontcolor='#22303c' fontsize='10'><![CDATA[<[federated.hrrp2026].[none:condition:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#22303c' fontsize='9'>Selected hospital: </run>
+                <run bold='true' fontcolor='#22303c' fontsize='9'><![CDATA[<[federated.hrrp2026].[avg:excess_ratio:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#22303c' fontsize='9'>State average: </run>
+                <run bold='true' fontcolor='#22303c' fontsize='9'><![CDATA[<[federated.hrrp2026].[avg:c_avg:qk]>]]></run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='false' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-color' value='#1f5f8b' />
+                <format attr='size' value='1.6' />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id='2' selection-relaxation-option='selection-relaxation-allow' x-axis-name='[federated.hrrp2026].[avg:c_avg:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <customized-tooltip>
+              <formatted-text>
+                <run bold='true' fontcolor='#22303c' fontsize='10'><![CDATA[<[federated.hrrp2026].[none:condition:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#22303c' fontsize='9'>Selected hospital: </run>
+                <run bold='true' fontcolor='#22303c' fontsize='9'><![CDATA[<[federated.hrrp2026].[avg:excess_ratio:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#22303c' fontsize='9'>State average: </run>
+                <run bold='true' fontcolor='#22303c' fontsize='9'><![CDATA[<[federated.hrrp2026].[avg:c_avg:qk]>]]></run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='false' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-color' value='#e07b39' />
+                <format attr='size' value='1.2' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.hrrp2026].[none:condition:nk] / [federated.hrrp2026].[usr:c_lab:nk])</rows>
+        <cols>([federated.hrrp2026].[avg:excess_ratio:qk] + [federated.hrrp2026].[avg:c_avg:qk])</cols>
+      </table>
+      <simple-id uuid='{154FA830-BAC1-4485-B53F-F5516DDDB9D2}' />
+    </worksheet>
+    <worksheet name='KPI Excess'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#5b6b79' fontsize='10'>Estimated excess readmissions, 3 years</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='CMS readmissions FY 2026' name='federated.hrrp2026' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column alias='Florida' caption='Select State' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;FL&quot;'>
+              <calculation class='tableau' formula='&quot;FL&quot;' />
+              <aliases>
+                <alias key='&quot;AK&quot;' value='Alaska' />
+                <alias key='&quot;AL&quot;' value='Alabama' />
+                <alias key='&quot;AR&quot;' value='Arkansas' />
+                <alias key='&quot;AZ&quot;' value='Arizona' />
+                <alias key='&quot;CA&quot;' value='California' />
+                <alias key='&quot;CO&quot;' value='Colorado' />
+                <alias key='&quot;CT&quot;' value='Connecticut' />
+                <alias key='&quot;DC&quot;' value='Washington DC' />
+                <alias key='&quot;DE&quot;' value='Delaware' />
+                <alias key='&quot;FL&quot;' value='Florida' />
+                <alias key='&quot;GA&quot;' value='Georgia' />
+                <alias key='&quot;HI&quot;' value='Hawaii' />
+                <alias key='&quot;IA&quot;' value='Iowa' />
+                <alias key='&quot;ID&quot;' value='Idaho' />
+                <alias key='&quot;IL&quot;' value='Illinois' />
+                <alias key='&quot;IN&quot;' value='Indiana' />
+                <alias key='&quot;KS&quot;' value='Kansas' />
+                <alias key='&quot;KY&quot;' value='Kentucky' />
+                <alias key='&quot;LA&quot;' value='Louisiana' />
+                <alias key='&quot;MA&quot;' value='Massachusetts' />
+                <alias key='&quot;MD&quot;' value='Maryland' />
+                <alias key='&quot;ME&quot;' value='Maine' />
+                <alias key='&quot;MI&quot;' value='Michigan' />
+                <alias key='&quot;MN&quot;' value='Minnesota' />
+                <alias key='&quot;MO&quot;' value='Missouri' />
+                <alias key='&quot;MS&quot;' value='Mississippi' />
+                <alias key='&quot;MT&quot;' value='Montana' />
+                <alias key='&quot;NC&quot;' value='North Carolina' />
+                <alias key='&quot;ND&quot;' value='North Dakota' />
+                <alias key='&quot;NE&quot;' value='Nebraska' />
+                <alias key='&quot;NH&quot;' value='New Hampshire' />
+                <alias key='&quot;NJ&quot;' value='New Jersey' />
+                <alias key='&quot;NM&quot;' value='New Mexico' />
+                <alias key='&quot;NV&quot;' value='Nevada' />
+                <alias key='&quot;NY&quot;' value='New York' />
+                <alias key='&quot;OH&quot;' value='Ohio' />
+                <alias key='&quot;OK&quot;' value='Oklahoma' />
+                <alias key='&quot;OR&quot;' value='Oregon' />
+                <alias key='&quot;PA&quot;' value='Pennsylvania' />
+                <alias key='&quot;RI&quot;' value='Rhode Island' />
+                <alias key='&quot;SC&quot;' value='South Carolina' />
+                <alias key='&quot;SD&quot;' value='South Dakota' />
+                <alias key='&quot;TN&quot;' value='Tennessee' />
+                <alias key='&quot;TX&quot;' value='Texas' />
+                <alias key='&quot;UT&quot;' value='Utah' />
+                <alias key='&quot;VA&quot;' value='Virginia' />
+                <alias key='&quot;VT&quot;' value='Vermont' />
+                <alias key='&quot;WA&quot;' value='Washington' />
+                <alias key='&quot;WI&quot;' value='Wisconsin' />
+                <alias key='&quot;WV&quot;' value='West Virginia' />
+                <alias key='&quot;WY&quot;' value='Wyoming' />
+              </aliases>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.hrrp2026'>
+            <column caption='State Estimated Excess' datatype='real' default-format='n#,##0' name='[c_ex]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM(IF [state] = [Parameters].[Parameter 1] THEN [est_excess] END)' />
+            </column>
+            <column caption='Estimated Excess' datatype='real' name='[est_excess]' role='measure' type='quantitative' />
+            <column caption='State' datatype='string' name='[state]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+            <column-instance column='[c_ex]' derivation='User' name='[usr:c_ex:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='text-align' value='left' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.hrrp2026].[usr:c_ex:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold='true' fontcolor='#22303c' fontsize='22'><![CDATA[<[federated.hrrp2026].[usr:c_ex:qk]>]]></run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{17A6B074-0174-4B56-851D-913FC163E04F}' />
+    </worksheet>
+    <worksheet name='KPI Hospitals'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#5b6b79' fontsize='10'>Hospitals scored in </run>
+            <run fontcolor='#5b6b79' fontsize='10'>&lt;[Parameters].[Parameter 1]&gt;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='CMS readmissions FY 2026' name='federated.hrrp2026' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column alias='Florida' caption='Select State' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;FL&quot;'>
+              <calculation class='tableau' formula='&quot;FL&quot;' />
+              <aliases>
+                <alias key='&quot;AK&quot;' value='Alaska' />
+                <alias key='&quot;AL&quot;' value='Alabama' />
+                <alias key='&quot;AR&quot;' value='Arkansas' />
+                <alias key='&quot;AZ&quot;' value='Arizona' />
+                <alias key='&quot;CA&quot;' value='California' />
+                <alias key='&quot;CO&quot;' value='Colorado' />
+                <alias key='&quot;CT&quot;' value='Connecticut' />
+                <alias key='&quot;DC&quot;' value='Washington DC' />
+                <alias key='&quot;DE&quot;' value='Delaware' />
+                <alias key='&quot;FL&quot;' value='Florida' />
+                <alias key='&quot;GA&quot;' value='Georgia' />
+                <alias key='&quot;HI&quot;' value='Hawaii' />
+                <alias key='&quot;IA&quot;' value='Iowa' />
+                <alias key='&quot;ID&quot;' value='Idaho' />
+                <alias key='&quot;IL&quot;' value='Illinois' />
+                <alias key='&quot;IN&quot;' value='Indiana' />
+                <alias key='&quot;KS&quot;' value='Kansas' />
+                <alias key='&quot;KY&quot;' value='Kentucky' />
+                <alias key='&quot;LA&quot;' value='Louisiana' />
+                <alias key='&quot;MA&quot;' value='Massachusetts' />
+                <alias key='&quot;MD&quot;' value='Maryland' />
+                <alias key='&quot;ME&quot;' value='Maine' />
+                <alias key='&quot;MI&quot;' value='Michigan' />
+                <alias key='&quot;MN&quot;' value='Minnesota' />
+                <alias key='&quot;MO&quot;' value='Missouri' />
+                <alias key='&quot;MS&quot;' value='Mississippi' />
+                <alias key='&quot;MT&quot;' value='Montana' />
+                <alias key='&quot;NC&quot;' value='North Carolina' />
+                <alias key='&quot;ND&quot;' value='North Dakota' />
+                <alias key='&quot;NE&quot;' value='Nebraska' />
+                <alias key='&quot;NH&quot;' value='New Hampshire' />
+                <alias key='&quot;NJ&quot;' value='New Jersey' />
+                <alias key='&quot;NM&quot;' value='New Mexico' />
+                <alias key='&quot;NV&quot;' value='Nevada' />
+                <alias key='&quot;NY&quot;' value='New York' />
+                <alias key='&quot;OH&quot;' value='Ohio' />
+                <alias key='&quot;OK&quot;' value='Oklahoma' />
+                <alias key='&quot;OR&quot;' value='Oregon' />
+                <alias key='&quot;PA&quot;' value='Pennsylvania' />
+                <alias key='&quot;RI&quot;' value='Rhode Island' />
+                <alias key='&quot;SC&quot;' value='South Carolina' />
+                <alias key='&quot;SD&quot;' value='South Dakota' />
+                <alias key='&quot;TN&quot;' value='Tennessee' />
+                <alias key='&quot;TX&quot;' value='Texas' />
+                <alias key='&quot;UT&quot;' value='Utah' />
+                <alias key='&quot;VA&quot;' value='Virginia' />
+                <alias key='&quot;VT&quot;' value='Vermont' />
+                <alias key='&quot;WA&quot;' value='Washington' />
+                <alias key='&quot;WI&quot;' value='Wisconsin' />
+                <alias key='&quot;WV&quot;' value='West Virginia' />
+                <alias key='&quot;WY&quot;' value='Wyoming' />
+              </aliases>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.hrrp2026'>
+            <column caption='Hospitals Scored' datatype='integer' default-format='n#,##0' name='[c_nh]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='COUNTD(IF [state] = [Parameters].[Parameter 1] AND NOT ISNULL([excess_ratio]) THEN [facility_id] END)' />
+            </column>
+            <column caption='Excess Ratio' datatype='real' default-format='n0.000' name='[excess_ratio]' role='measure' type='quantitative' />
+            <column caption='Facility ID' datatype='string' name='[facility_id]' role='dimension' type='nominal' />
+            <column caption='State' datatype='string' name='[state]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+            <column-instance column='[c_nh]' derivation='User' name='[usr:c_nh:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='text-align' value='left' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.hrrp2026].[usr:c_nh:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold='true' fontcolor='#22303c' fontsize='22'><![CDATA[<[federated.hrrp2026].[usr:c_nh:qk]>]]></run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{6CC46E78-7A42-4F76-B01A-65B4700328CF}' />
+    </worksheet>
+    <worksheet name='KPI State %'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#5b6b79' fontsize='10'>&lt;[Parameters].[Parameter 1]&gt;</run>
+            <run fontcolor='#5b6b79' fontsize='10'>: scores above 1.0</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='CMS readmissions FY 2026' name='federated.hrrp2026' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column alias='Florida' caption='Select State' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;FL&quot;'>
+              <calculation class='tableau' formula='&quot;FL&quot;' />
+              <aliases>
+                <alias key='&quot;AK&quot;' value='Alaska' />
+                <alias key='&quot;AL&quot;' value='Alabama' />
+                <alias key='&quot;AR&quot;' value='Arkansas' />
+                <alias key='&quot;AZ&quot;' value='Arizona' />
+                <alias key='&quot;CA&quot;' value='California' />
+                <alias key='&quot;CO&quot;' value='Colorado' />
+                <alias key='&quot;CT&quot;' value='Connecticut' />
+                <alias key='&quot;DC&quot;' value='Washington DC' />
+                <alias key='&quot;DE&quot;' value='Delaware' />
+                <alias key='&quot;FL&quot;' value='Florida' />
+                <alias key='&quot;GA&quot;' value='Georgia' />
+                <alias key='&quot;HI&quot;' value='Hawaii' />
+                <alias key='&quot;IA&quot;' value='Iowa' />
+                <alias key='&quot;ID&quot;' value='Idaho' />
+                <alias key='&quot;IL&quot;' value='Illinois' />
+                <alias key='&quot;IN&quot;' value='Indiana' />
+                <alias key='&quot;KS&quot;' value='Kansas' />
+                <alias key='&quot;KY&quot;' value='Kentucky' />
+                <alias key='&quot;LA&quot;' value='Louisiana' />
+                <alias key='&quot;MA&quot;' value='Massachusetts' />
+                <alias key='&quot;MD&quot;' value='Maryland' />
+                <alias key='&quot;ME&quot;' value='Maine' />
+                <alias key='&quot;MI&quot;' value='Michigan' />
+                <alias key='&quot;MN&quot;' value='Minnesota' />
+                <alias key='&quot;MO&quot;' value='Missouri' />
+                <alias key='&quot;MS&quot;' value='Mississippi' />
+                <alias key='&quot;MT&quot;' value='Montana' />
+                <alias key='&quot;NC&quot;' value='North Carolina' />
+                <alias key='&quot;ND&quot;' value='North Dakota' />
+                <alias key='&quot;NE&quot;' value='Nebraska' />
+                <alias key='&quot;NH&quot;' value='New Hampshire' />
+                <alias key='&quot;NJ&quot;' value='New Jersey' />
+                <alias key='&quot;NM&quot;' value='New Mexico' />
+                <alias key='&quot;NV&quot;' value='Nevada' />
+                <alias key='&quot;NY&quot;' value='New York' />
+                <alias key='&quot;OH&quot;' value='Ohio' />
+                <alias key='&quot;OK&quot;' value='Oklahoma' />
+                <alias key='&quot;OR&quot;' value='Oregon' />
+                <alias key='&quot;PA&quot;' value='Pennsylvania' />
+                <alias key='&quot;RI&quot;' value='Rhode Island' />
+                <alias key='&quot;SC&quot;' value='South Carolina' />
+                <alias key='&quot;SD&quot;' value='South Dakota' />
+                <alias key='&quot;TN&quot;' value='Tennessee' />
+                <alias key='&quot;TX&quot;' value='Texas' />
+                <alias key='&quot;UT&quot;' value='Utah' />
+                <alias key='&quot;VA&quot;' value='Virginia' />
+                <alias key='&quot;VT&quot;' value='Vermont' />
+                <alias key='&quot;WA&quot;' value='Washington' />
+                <alias key='&quot;WI&quot;' value='Wisconsin' />
+                <alias key='&quot;WV&quot;' value='West Virginia' />
+                <alias key='&quot;WY&quot;' value='Wyoming' />
+              </aliases>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.hrrp2026'>
+            <column caption='Above 1.0 Flag' datatype='integer' name='[c_flag]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [excess_ratio] &gt; 1 THEN 1&#10;ELSEIF NOT ISNULL([excess_ratio]) THEN 0&#10;END' />
+            </column>
+            <column caption='State % Above 1.0' datatype='real' default-format='p0.0%' name='[c_st]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM(IF [state] = [Parameters].[Parameter 1] THEN [c_flag] END)&#10;/ COUNT(IF [state] = [Parameters].[Parameter 1] THEN [excess_ratio] END)' />
+            </column>
+            <column caption='Excess Ratio' datatype='real' default-format='n0.000' name='[excess_ratio]' role='measure' type='quantitative' />
+            <column caption='State' datatype='string' name='[state]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+            <column-instance column='[c_st]' derivation='User' name='[usr:c_st:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='text-align' value='left' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.hrrp2026].[usr:c_st:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold='true' fontcolor='#1f5f8b' fontsize='22'><![CDATA[<[federated.hrrp2026].[usr:c_st:qk]>]]></run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{883033DE-1316-47F7-8871-3C3167688275}' />
+    </worksheet>
+    <worksheet name='KPI US %'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#5b6b79' fontsize='10'>US: scores above 1.0</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='CMS readmissions FY 2026' name='federated.hrrp2026' />
+          </datasources>
+          <datasource-dependencies datasource='federated.hrrp2026'>
+            <column caption='Above 1.0 Flag' datatype='integer' name='[c_flag]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [excess_ratio] &gt; 1 THEN 1&#10;ELSEIF NOT ISNULL([excess_ratio]) THEN 0&#10;END' />
+            </column>
+            <column caption='US % Above 1.0' datatype='real' default-format='p0.0%' name='[c_us]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([c_flag]) / COUNT([excess_ratio])' />
+            </column>
+            <column caption='Excess Ratio' datatype='real' default-format='n0.000' name='[excess_ratio]' role='measure' type='quantitative' />
+            <column-instance column='[c_us]' derivation='User' name='[usr:c_us:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='text-align' value='left' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.hrrp2026].[usr:c_us:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold='true' fontcolor='#e07b39' fontsize='22'><![CDATA[<[federated.hrrp2026].[usr:c_us:qk]>]]></run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{000BC9D7-0059-4AE1-85B9-E009715D8F99}' />
+    </worksheet>
+    <worksheet name='State ranking'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#22303c' fontsize='12'>Share of scores above 1.0, by state</run>
+            <run>Æ&#10;</run>
+            <run fontcolor='#5b6b79' fontsize='9'>States with at least 100 published scores. Selected state in blue.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='CMS readmissions FY 2026' name='federated.hrrp2026' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column alias='Florida' caption='Select State' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;FL&quot;'>
+              <calculation class='tableau' formula='&quot;FL&quot;' />
+              <aliases>
+                <alias key='&quot;AK&quot;' value='Alaska' />
+                <alias key='&quot;AL&quot;' value='Alabama' />
+                <alias key='&quot;AR&quot;' value='Arkansas' />
+                <alias key='&quot;AZ&quot;' value='Arizona' />
+                <alias key='&quot;CA&quot;' value='California' />
+                <alias key='&quot;CO&quot;' value='Colorado' />
+                <alias key='&quot;CT&quot;' value='Connecticut' />
+                <alias key='&quot;DC&quot;' value='Washington DC' />
+                <alias key='&quot;DE&quot;' value='Delaware' />
+                <alias key='&quot;FL&quot;' value='Florida' />
+                <alias key='&quot;GA&quot;' value='Georgia' />
+                <alias key='&quot;HI&quot;' value='Hawaii' />
+                <alias key='&quot;IA&quot;' value='Iowa' />
+                <alias key='&quot;ID&quot;' value='Idaho' />
+                <alias key='&quot;IL&quot;' value='Illinois' />
+                <alias key='&quot;IN&quot;' value='Indiana' />
+                <alias key='&quot;KS&quot;' value='Kansas' />
+                <alias key='&quot;KY&quot;' value='Kentucky' />
+                <alias key='&quot;LA&quot;' value='Louisiana' />
+                <alias key='&quot;MA&quot;' value='Massachusetts' />
+                <alias key='&quot;MD&quot;' value='Maryland' />
+                <alias key='&quot;ME&quot;' value='Maine' />
+                <alias key='&quot;MI&quot;' value='Michigan' />
+                <alias key='&quot;MN&quot;' value='Minnesota' />
+                <alias key='&quot;MO&quot;' value='Missouri' />
+                <alias key='&quot;MS&quot;' value='Mississippi' />
+                <alias key='&quot;MT&quot;' value='Montana' />
+                <alias key='&quot;NC&quot;' value='North Carolina' />
+                <alias key='&quot;ND&quot;' value='North Dakota' />
+                <alias key='&quot;NE&quot;' value='Nebraska' />
+                <alias key='&quot;NH&quot;' value='New Hampshire' />
+                <alias key='&quot;NJ&quot;' value='New Jersey' />
+                <alias key='&quot;NM&quot;' value='New Mexico' />
+                <alias key='&quot;NV&quot;' value='Nevada' />
+                <alias key='&quot;NY&quot;' value='New York' />
+                <alias key='&quot;OH&quot;' value='Ohio' />
+                <alias key='&quot;OK&quot;' value='Oklahoma' />
+                <alias key='&quot;OR&quot;' value='Oregon' />
+                <alias key='&quot;PA&quot;' value='Pennsylvania' />
+                <alias key='&quot;RI&quot;' value='Rhode Island' />
+                <alias key='&quot;SC&quot;' value='South Carolina' />
+                <alias key='&quot;SD&quot;' value='South Dakota' />
+                <alias key='&quot;TN&quot;' value='Tennessee' />
+                <alias key='&quot;TX&quot;' value='Texas' />
+                <alias key='&quot;UT&quot;' value='Utah' />
+                <alias key='&quot;VA&quot;' value='Virginia' />
+                <alias key='&quot;VT&quot;' value='Vermont' />
+                <alias key='&quot;WA&quot;' value='Washington' />
+                <alias key='&quot;WI&quot;' value='Wisconsin' />
+                <alias key='&quot;WV&quot;' value='West Virginia' />
+                <alias key='&quot;WY&quot;' value='Wyoming' />
+              </aliases>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.hrrp2026'>
+            <column caption='Above 1.0 Flag' datatype='integer' name='[c_flag]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [excess_ratio] &gt; 1 THEN 1&#10;ELSEIF NOT ISNULL([excess_ratio]) THEN 0&#10;END' />
+            </column>
+            <column caption='Is Selected State' datatype='boolean' name='[c_instate]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[state] = [Parameters].[Parameter 1]' />
+            </column>
+            <column caption='Published Scores' datatype='integer' default-format='n#,##0' name='[c_n]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='COUNT([excess_ratio])' />
+            </column>
+            <column caption='US % Above 1.0' datatype='real' default-format='p0.0%' name='[c_us]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([c_flag]) / COUNT([excess_ratio])' />
+            </column>
+            <column caption='Excess Ratio' datatype='real' default-format='n0.000' name='[excess_ratio]' role='measure' type='quantitative' />
+            <column-instance column='[c_instate]' derivation='None' name='[none:c_instate:nk]' pivot='key' type='nominal' />
+            <column-instance column='[state]' derivation='None' name='[none:state:nk]' pivot='key' type='nominal' />
+            <column caption='State' datatype='string' name='[state]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+            <column-instance column='[c_n]' derivation='User' name='[usr:c_n:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[c_us]' derivation='User' name='[usr:c_us:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <computed-sort column='[federated.hrrp2026].[none:state:nk]' direction='DESC' using='[federated.hrrp2026].[usr:c_us:qk]' />
+          <filter class='quantitative' column='[federated.hrrp2026].[usr:c_n:qk]' included-values='in-range'>
+            <min>100</min>
+          </filter>
+          <slices>
+            <column>[federated.hrrp2026].[usr:c_n:qk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='title' class='0' field='[federated.hrrp2026].[usr:c_us:qk]' scope='rows' value='Share above 1.0' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-size' field='[federated.hrrp2026].[none:state:nk]' value='7' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='line-visibility' scope='rows' value='off' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.hrrp2026].[none:c_instate:nk]' />
+              <tooltip column='[federated.hrrp2026].[usr:c_n:qk]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run bold='true' fontcolor='#22303c' fontsize='10'><![CDATA[<[federated.hrrp2026].[none:state:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#22303c' fontsize='9'>Scores above 1.0: </run>
+                <run bold='true' fontcolor='#22303c' fontsize='9'><![CDATA[<[federated.hrrp2026].[usr:c_us:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#22303c' fontsize='9'>Published scores: </run>
+                <run bold='true' fontcolor='#22303c' fontsize='9'><![CDATA[<[federated.hrrp2026].[usr:c_n:qk]>]]></run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='false' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.hrrp2026].[usr:c_us:qk]</rows>
+        <cols>[federated.hrrp2026].[none:state:nk]</cols>
+      </table>
+      <simple-id uuid='{E8971912-6CBB-4AAB-88CA-3F3E337C960F}' />
+    </worksheet>
+    <worksheet name='Top hospitals'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#22303c' fontsize='12'>Top 12 hospitals by estimated excess readmissions</run>
+            <run>Æ&#10;</run>
+            <run fontcolor='#5b6b79' fontsize='9'>&lt;[Parameters].[Parameter 2]&gt;</run>
+            <run fontcolor='#5b6b79' fontsize='9'>. Click a hospital to compare it below.</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='CMS readmissions FY 2026' name='federated.hrrp2026' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='Parameters'>
+            <column alias='Florida' caption='Select State' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;FL&quot;'>
+              <calculation class='tableau' formula='&quot;FL&quot;' />
+              <aliases>
+                <alias key='&quot;AK&quot;' value='Alaska' />
+                <alias key='&quot;AL&quot;' value='Alabama' />
+                <alias key='&quot;AR&quot;' value='Arkansas' />
+                <alias key='&quot;AZ&quot;' value='Arizona' />
+                <alias key='&quot;CA&quot;' value='California' />
+                <alias key='&quot;CO&quot;' value='Colorado' />
+                <alias key='&quot;CT&quot;' value='Connecticut' />
+                <alias key='&quot;DC&quot;' value='Washington DC' />
+                <alias key='&quot;DE&quot;' value='Delaware' />
+                <alias key='&quot;FL&quot;' value='Florida' />
+                <alias key='&quot;GA&quot;' value='Georgia' />
+                <alias key='&quot;HI&quot;' value='Hawaii' />
+                <alias key='&quot;IA&quot;' value='Iowa' />
+                <alias key='&quot;ID&quot;' value='Idaho' />
+                <alias key='&quot;IL&quot;' value='Illinois' />
+                <alias key='&quot;IN&quot;' value='Indiana' />
+                <alias key='&quot;KS&quot;' value='Kansas' />
+                <alias key='&quot;KY&quot;' value='Kentucky' />
+                <alias key='&quot;LA&quot;' value='Louisiana' />
+                <alias key='&quot;MA&quot;' value='Massachusetts' />
+                <alias key='&quot;MD&quot;' value='Maryland' />
+                <alias key='&quot;ME&quot;' value='Maine' />
+                <alias key='&quot;MI&quot;' value='Michigan' />
+                <alias key='&quot;MN&quot;' value='Minnesota' />
+                <alias key='&quot;MO&quot;' value='Missouri' />
+                <alias key='&quot;MS&quot;' value='Mississippi' />
+                <alias key='&quot;MT&quot;' value='Montana' />
+                <alias key='&quot;NC&quot;' value='North Carolina' />
+                <alias key='&quot;ND&quot;' value='North Dakota' />
+                <alias key='&quot;NE&quot;' value='Nebraska' />
+                <alias key='&quot;NH&quot;' value='New Hampshire' />
+                <alias key='&quot;NJ&quot;' value='New Jersey' />
+                <alias key='&quot;NM&quot;' value='New Mexico' />
+                <alias key='&quot;NV&quot;' value='Nevada' />
+                <alias key='&quot;NY&quot;' value='New York' />
+                <alias key='&quot;OH&quot;' value='Ohio' />
+                <alias key='&quot;OK&quot;' value='Oklahoma' />
+                <alias key='&quot;OR&quot;' value='Oregon' />
+                <alias key='&quot;PA&quot;' value='Pennsylvania' />
+                <alias key='&quot;RI&quot;' value='Rhode Island' />
+                <alias key='&quot;SC&quot;' value='South Carolina' />
+                <alias key='&quot;SD&quot;' value='South Dakota' />
+                <alias key='&quot;TN&quot;' value='Tennessee' />
+                <alias key='&quot;TX&quot;' value='Texas' />
+                <alias key='&quot;UT&quot;' value='Utah' />
+                <alias key='&quot;VA&quot;' value='Virginia' />
+                <alias key='&quot;VT&quot;' value='Vermont' />
+                <alias key='&quot;WA&quot;' value='Washington' />
+                <alias key='&quot;WI&quot;' value='Wisconsin' />
+                <alias key='&quot;WV&quot;' value='West Virginia' />
+                <alias key='&quot;WY&quot;' value='Wyoming' />
+              </aliases>
+            </column>
+            <column alias='All conditions' caption='Select Condition' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;All conditions&quot;'>
+              <calculation class='tableau' formula='&quot;All conditions&quot;' />
+              <aliases>
+                <alias key='&quot;All conditions&quot;' value='All conditions' />
+                <alias key='&quot;Bypass surgery&quot;' value='Bypass surgery' />
+                <alias key='&quot;COPD&quot;' value='COPD' />
+                <alias key='&quot;Heart attack&quot;' value='Heart attack' />
+                <alias key='&quot;Heart failure&quot;' value='Heart failure' />
+                <alias key='&quot;Hip or knee replacement&quot;' value='Hip or knee replacement' />
+                <alias key='&quot;Pneumonia&quot;' value='Pneumonia' />
+              </aliases>
+            </column>
+          </datasource-dependencies>
+          <datasource-dependencies datasource='federated.hrrp2026'>
+            <column caption='Hospital' datatype='string' name='[c_hosp]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='[facility_name] + &quot; (&quot; + [facility_id] + &quot;)&quot;' />
+            </column>
+            <column caption='Selected Excess' datatype='real' default-format='n#,##0.0' name='[c_sel]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [state] = [Parameters].[Parameter 1]&#10;AND ([Parameters].[Parameter 2] = &quot;All conditions&quot; OR [condition] = [Parameters].[Parameter 2])&#10;THEN [est_excess] END' />
+            </column>
+            <column caption='Condition' datatype='string' name='[condition]' role='dimension' type='nominal' />
+            <column caption='Estimated Excess' datatype='real' name='[est_excess]' role='measure' type='quantitative' />
+            <column caption='Facility ID' datatype='string' name='[facility_id]' role='dimension' type='nominal' />
+            <column caption='Facility Name' datatype='string' name='[facility_name]' role='dimension' type='nominal' />
+            <column-instance column='[c_hosp]' derivation='None' name='[none:c_hosp:nk]' pivot='key' type='nominal' />
+            <column caption='State' datatype='string' name='[state]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+            <column-instance column='[c_sel]' derivation='Sum' name='[sum:c_sel:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.hrrp2026].[none:c_hosp:nk]'>
+            <groupfilter count='12' end='top' function='end' units='records' user:ui-marker='end' user:ui-top-by-field='true'>
+              <groupfilter direction='DESC' expression='SUM([c_sel])' function='order' user:ui-marker='order'>
+                <groupfilter function='level-members' level='[none:c_hosp:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+              </groupfilter>
+            </groupfilter>
+          </filter>
+          <computed-sort column='[federated.hrrp2026].[none:c_hosp:nk]' direction='DESC' using='[federated.hrrp2026].[sum:c_sel:qk]' />
+          <filter class='quantitative' column='[federated.hrrp2026].[sum:c_sel:qk]' included-values='non-null' />
+          <slices>
+            <column>[federated.hrrp2026].[none:c_hosp:nk]</column>
+            <column>[federated.hrrp2026].[sum:c_sel:qk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='title' class='0' field='[federated.hrrp2026].[sum:c_sel:qk]' scope='cols' value='Estimated excess readmissions, 3 years' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.hrrp2026].[none:c_hosp:nk]' value='330' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='line-visibility' scope='rows' value='off' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <customized-tooltip>
+              <formatted-text>
+                <run bold='true' fontcolor='#22303c' fontsize='10'><![CDATA[<[federated.hrrp2026].[none:c_hosp:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#22303c' fontsize='9'>Estimated excess, 3 years: </run>
+                <run bold='true' fontcolor='#22303c' fontsize='9'><![CDATA[<[federated.hrrp2026].[sum:c_sel:qk]>]]></run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-color' value='#1f5f8b' />
+                <format attr='size' value='1.2' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.hrrp2026].[none:c_hosp:nk]</rows>
+        <cols>[federated.hrrp2026].[sum:c_sel:qk]</cols>
+      </table>
+      <simple-id uuid='{16F62270-D59A-4B30-AF91-D2E047D42555}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Hospital Readmissions'>
+      <style>
+        <style-rule element='table'>
+          <format attr='background-color' value='#ffffff' />
+        </style-rule>
+      </style>
+      <size maxheight='980' maxwidth='1200' minheight='980' minwidth='1200' sizing-mode='fixed' />
+      <datasources>
+        <datasource name='Parameters' />
+      </datasources>
+      <datasource-dependencies datasource='Parameters'>
+        <column alias='Florida' caption='Select State' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;FL&quot;'>
+          <calculation class='tableau' formula='&quot;FL&quot;' />
+          <aliases>
+            <alias key='&quot;AK&quot;' value='Alaska' />
+            <alias key='&quot;AL&quot;' value='Alabama' />
+            <alias key='&quot;AR&quot;' value='Arkansas' />
+            <alias key='&quot;AZ&quot;' value='Arizona' />
+            <alias key='&quot;CA&quot;' value='California' />
+            <alias key='&quot;CO&quot;' value='Colorado' />
+            <alias key='&quot;CT&quot;' value='Connecticut' />
+            <alias key='&quot;DC&quot;' value='Washington DC' />
+            <alias key='&quot;DE&quot;' value='Delaware' />
+            <alias key='&quot;FL&quot;' value='Florida' />
+            <alias key='&quot;GA&quot;' value='Georgia' />
+            <alias key='&quot;HI&quot;' value='Hawaii' />
+            <alias key='&quot;IA&quot;' value='Iowa' />
+            <alias key='&quot;ID&quot;' value='Idaho' />
+            <alias key='&quot;IL&quot;' value='Illinois' />
+            <alias key='&quot;IN&quot;' value='Indiana' />
+            <alias key='&quot;KS&quot;' value='Kansas' />
+            <alias key='&quot;KY&quot;' value='Kentucky' />
+            <alias key='&quot;LA&quot;' value='Louisiana' />
+            <alias key='&quot;MA&quot;' value='Massachusetts' />
+            <alias key='&quot;MD&quot;' value='Maryland' />
+            <alias key='&quot;ME&quot;' value='Maine' />
+            <alias key='&quot;MI&quot;' value='Michigan' />
+            <alias key='&quot;MN&quot;' value='Minnesota' />
+            <alias key='&quot;MO&quot;' value='Missouri' />
+            <alias key='&quot;MS&quot;' value='Mississippi' />
+            <alias key='&quot;MT&quot;' value='Montana' />
+            <alias key='&quot;NC&quot;' value='North Carolina' />
+            <alias key='&quot;ND&quot;' value='North Dakota' />
+            <alias key='&quot;NE&quot;' value='Nebraska' />
+            <alias key='&quot;NH&quot;' value='New Hampshire' />
+            <alias key='&quot;NJ&quot;' value='New Jersey' />
+            <alias key='&quot;NM&quot;' value='New Mexico' />
+            <alias key='&quot;NV&quot;' value='Nevada' />
+            <alias key='&quot;NY&quot;' value='New York' />
+            <alias key='&quot;OH&quot;' value='Ohio' />
+            <alias key='&quot;OK&quot;' value='Oklahoma' />
+            <alias key='&quot;OR&quot;' value='Oregon' />
+            <alias key='&quot;PA&quot;' value='Pennsylvania' />
+            <alias key='&quot;RI&quot;' value='Rhode Island' />
+            <alias key='&quot;SC&quot;' value='South Carolina' />
+            <alias key='&quot;SD&quot;' value='South Dakota' />
+            <alias key='&quot;TN&quot;' value='Tennessee' />
+            <alias key='&quot;TX&quot;' value='Texas' />
+            <alias key='&quot;UT&quot;' value='Utah' />
+            <alias key='&quot;VA&quot;' value='Virginia' />
+            <alias key='&quot;VT&quot;' value='Vermont' />
+            <alias key='&quot;WA&quot;' value='Washington' />
+            <alias key='&quot;WI&quot;' value='Wisconsin' />
+            <alias key='&quot;WV&quot;' value='West Virginia' />
+            <alias key='&quot;WY&quot;' value='Wyoming' />
+          </aliases>
+          <members>
+            <member alias='Alabama' value='&quot;AL&quot;' />
+            <member alias='Alaska' value='&quot;AK&quot;' />
+            <member alias='Arizona' value='&quot;AZ&quot;' />
+            <member alias='Arkansas' value='&quot;AR&quot;' />
+            <member alias='California' value='&quot;CA&quot;' />
+            <member alias='Colorado' value='&quot;CO&quot;' />
+            <member alias='Connecticut' value='&quot;CT&quot;' />
+            <member alias='Delaware' value='&quot;DE&quot;' />
+            <member alias='Florida' value='&quot;FL&quot;' />
+            <member alias='Georgia' value='&quot;GA&quot;' />
+            <member alias='Hawaii' value='&quot;HI&quot;' />
+            <member alias='Idaho' value='&quot;ID&quot;' />
+            <member alias='Illinois' value='&quot;IL&quot;' />
+            <member alias='Indiana' value='&quot;IN&quot;' />
+            <member alias='Iowa' value='&quot;IA&quot;' />
+            <member alias='Kansas' value='&quot;KS&quot;' />
+            <member alias='Kentucky' value='&quot;KY&quot;' />
+            <member alias='Louisiana' value='&quot;LA&quot;' />
+            <member alias='Maine' value='&quot;ME&quot;' />
+            <member alias='Maryland' value='&quot;MD&quot;' />
+            <member alias='Massachusetts' value='&quot;MA&quot;' />
+            <member alias='Michigan' value='&quot;MI&quot;' />
+            <member alias='Minnesota' value='&quot;MN&quot;' />
+            <member alias='Mississippi' value='&quot;MS&quot;' />
+            <member alias='Missouri' value='&quot;MO&quot;' />
+            <member alias='Montana' value='&quot;MT&quot;' />
+            <member alias='Nebraska' value='&quot;NE&quot;' />
+            <member alias='Nevada' value='&quot;NV&quot;' />
+            <member alias='New Hampshire' value='&quot;NH&quot;' />
+            <member alias='New Jersey' value='&quot;NJ&quot;' />
+            <member alias='New Mexico' value='&quot;NM&quot;' />
+            <member alias='New York' value='&quot;NY&quot;' />
+            <member alias='North Carolina' value='&quot;NC&quot;' />
+            <member alias='North Dakota' value='&quot;ND&quot;' />
+            <member alias='Ohio' value='&quot;OH&quot;' />
+            <member alias='Oklahoma' value='&quot;OK&quot;' />
+            <member alias='Oregon' value='&quot;OR&quot;' />
+            <member alias='Pennsylvania' value='&quot;PA&quot;' />
+            <member alias='Rhode Island' value='&quot;RI&quot;' />
+            <member alias='South Carolina' value='&quot;SC&quot;' />
+            <member alias='South Dakota' value='&quot;SD&quot;' />
+            <member alias='Tennessee' value='&quot;TN&quot;' />
+            <member alias='Texas' value='&quot;TX&quot;' />
+            <member alias='Utah' value='&quot;UT&quot;' />
+            <member alias='Vermont' value='&quot;VT&quot;' />
+            <member alias='Virginia' value='&quot;VA&quot;' />
+            <member alias='Washington' value='&quot;WA&quot;' />
+            <member alias='Washington DC' value='&quot;DC&quot;' />
+            <member alias='West Virginia' value='&quot;WV&quot;' />
+            <member alias='Wisconsin' value='&quot;WI&quot;' />
+            <member alias='Wyoming' value='&quot;WY&quot;' />
+          </members>
+        </column>
+        <column alias='All conditions' caption='Select Condition' datatype='string' name='[Parameter 2]' param-domain-type='list' role='measure' type='nominal' value='&quot;All conditions&quot;'>
+          <calculation class='tableau' formula='&quot;All conditions&quot;' />
+          <aliases>
+            <alias key='&quot;All conditions&quot;' value='All conditions' />
+            <alias key='&quot;Bypass surgery&quot;' value='Bypass surgery' />
+            <alias key='&quot;COPD&quot;' value='COPD' />
+            <alias key='&quot;Heart attack&quot;' value='Heart attack' />
+            <alias key='&quot;Heart failure&quot;' value='Heart failure' />
+            <alias key='&quot;Hip or knee replacement&quot;' value='Hip or knee replacement' />
+            <alias key='&quot;Pneumonia&quot;' value='Pneumonia' />
+          </aliases>
+          <members>
+            <member alias='All conditions' value='&quot;All conditions&quot;' />
+            <member alias='Bypass surgery' value='&quot;Bypass surgery&quot;' />
+            <member alias='COPD' value='&quot;COPD&quot;' />
+            <member alias='Heart attack' value='&quot;Heart attack&quot;' />
+            <member alias='Heart failure' value='&quot;Heart failure&quot;' />
+            <member alias='Hip or knee replacement' value='&quot;Hip or knee replacement&quot;' />
+            <member alias='Pneumonia' value='&quot;Pneumonia&quot;' />
+          </members>
+        </column>
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='8571' id='3' type-v2='text' w='71667' x='0' y='0'>
+            <formatted-text>
+              <run bold='true' fontcolor='#22303c' fontsize='20'>Which condition should hospitals review first?</run>
+              <run>Æ&#10;</run>
+              <run fontcolor='#5b6b79' fontsize='10'>Medicare 30-day readmissions, July 2021 to June 2024. A ratio above 1.0 means more readmissions than expected for similar patients.</run>
+            </formatted-text>
+            <zone-style>
+              <format attr='border-color' value='#444444' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='6' />
+            </zone-style>
+          </zone>
+          <zone h='8571' id='4' mode='compact' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='13333' x='71667' y='0'>
+            <zone-style>
+              <format attr='border-color' value='#444444' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='6' />
+              <format attr='background-color' value='#ffffff' />
+            </zone-style>
+          </zone>
+          <zone h='8571' id='5' mode='compact' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='15000' x='85000' y='0'>
+            <zone-style>
+              <format attr='border-color' value='#444444' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='6' />
+              <format attr='background-color' value='#ffffff' />
+            </zone-style>
+          </zone>
+          <zone h='9796' id='6' name='KPI State %' w='25000' x='0' y='8571'>
+            <zone-style>
+              <format attr='border-color' value='#444444' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='6' />
+            </zone-style>
+          </zone>
+          <zone h='9796' id='7' name='KPI US %' w='25000' x='25000' y='8571'>
+            <zone-style>
+              <format attr='border-color' value='#444444' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='6' />
+            </zone-style>
+          </zone>
+          <zone h='9796' id='8' name='KPI Hospitals' w='25000' x='50000' y='8571'>
+            <zone-style>
+              <format attr='border-color' value='#444444' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='6' />
+            </zone-style>
+          </zone>
+          <zone h='9796' id='9' name='KPI Excess' w='25000' x='75000' y='8571'>
+            <zone-style>
+              <format attr='border-color' value='#444444' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='6' />
+            </zone-style>
+          </zone>
+          <zone h='38776' id='10' name='Conditions' w='46667' x='0' y='18367'>
+            <zone-style>
+              <format attr='border-color' value='#444444' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='6' />
+            </zone-style>
+          </zone>
+          <zone h='38776' id='11' name='Top hospitals' w='53333' x='46667' y='18367'>
+            <zone-style>
+              <format attr='border-color' value='#444444' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='6' />
+            </zone-style>
+          </zone>
+          <zone h='35714' id='12' name='Hospital vs state' w='46667' x='0' y='57143'>
+            <zone-style>
+              <format attr='border-color' value='#444444' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='6' />
+            </zone-style>
+          </zone>
+          <zone h='35714' id='13' name='State ranking' w='53333' x='46667' y='57143'>
+            <zone-style>
+              <format attr='border-color' value='#444444' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='6' />
+            </zone-style>
+          </zone>
+          <zone h='7143' id='14' type-v2='text' w='100000' x='0' y='92857'>
+            <formatted-text>
+              <run fontcolor='#5b6b79' fontsize='9'>Source: CMS Hospital Readmissions Reduction Program, FY 2026. Estimated excess = discharges x (predicted - expected rate) / 100 for hospitals above 1.0; it is this project’s estimate, not a CMS figure, and leaves out hospitals with no published discharge count. A ratio above 1.0 is not the same as a payment penalty.</run>
+            </formatted-text>
+            <zone-style>
+              <format attr='border-color' value='#444444' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='6' />
+            </zone-style>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid='{F216BD47-5C28-4058-BD2A-A93D0A640D15}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='dashboard' maximized='true' name='Hospital Readmissions'>
+      <viewpoints>
+        <viewpoint name='Conditions'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Hospital vs state'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='KPI Excess'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='KPI Hospitals'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='KPI State %'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='KPI US %'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='State ranking'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Top hospitals'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='4' />
+      <simple-id uuid='{AA575740-5F26-42E7-94AF-152ED6950ADC}' />
+    </window>
+    <window class='worksheet' name='KPI State %'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{417E1510-AC29-43DA-8C58-B24F9F2A1703}' />
+    </window>
+    <window class='worksheet' name='KPI US %'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{0450F0C0-8274-4476-BB5E-A281A1C20AD8}' />
+    </window>
+    <window class='worksheet' name='KPI Hospitals'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{F7293A65-8F70-4A2D-8E5B-BFB340C3F750}' />
+    </window>
+    <window class='worksheet' name='KPI Excess'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{6B16EADA-F8B4-4051-86A3-83084C2EAD78}' />
+    </window>
+    <window class='worksheet' name='Conditions'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{080506AD-65DF-4F3C-9FD2-A7830C085D0D}' />
+    </window>
+    <window class='worksheet' name='Top hospitals'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{4DA8E9D3-E0D6-48BA-8E89-CF5E080E6EB9}' />
+    </window>
+    <window class='worksheet' name='State ranking'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{0914CB89-9635-447F-BEE4-9246E35C6800}' />
+    </window>
+    <window class='worksheet' name='Hospital vs state'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{E38E9867-5604-4E20-9601-4F23FBDF2A38}' />
+    </window>
+  </windows>
+</workbook>
