@@ -128,9 +128,11 @@ test('bad files get a reason, and the current data stays', async ({ page }) => {
   await upload(page, csv('header.csv', 'a,b\n'));
   await expect(page.getByRole('alert')).toContainText('không có dòng dữ liệu nào');
   await upload(page, csv('x.xlsx', 'x'));
-  await expect(page.getByRole('alert')).toContainText('chưa đọc file Excel');
+  await expect(page.getByRole('alert')).toContainText('Không đọc được file này');
+  await upload(page, csv('old.xls', 'x'));
+  await expect(page.getByRole('alert')).toContainText('định dạng cũ hoặc có mật khẩu');
   await upload(page, csv('x.pdf', 'x'));
-  await expect(page.getByRole('alert')).toContainText('không phải CSV');
+  await expect(page.getByRole('alert')).toContainText('chưa đọc được loại file này');
 
   await upload(page, csv('ok.csv', 'id,city\n1,A\n2,B\n2,B\n'));
   await expect(page.getByText('ok.csv, 3 dòng, 2 cột')).toBeVisible({ timeout: 30_000 });
@@ -175,7 +177,7 @@ test('iPhone: no folder access, so projects stay in the browser and work offline
   await page.getByRole('textbox', { name: 'Câu hỏi' }).fill('Q one?');
   await page.getByLabel('Ai sẽ dùng').fill('W');
   await page.getByRole('button', { name: 'Tạo dự án' }).click();
-  await expect(page.getByText('tối đa 50 MB')).toBeVisible();
+  await expect(page.getByText('TXT tối đa 50 MB')).toBeVisible();
   await upload(page, csv('hrrp.csv', cms));
   await page.getByRole('main').getByRole('link', { name: 'Làm sạch' }).click({ timeout: 60_000 });
   await page.getByLabel('Tháng trước').check();
@@ -193,4 +195,36 @@ test('iPhone: no folder access, so projects stay in the browser and work offline
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByText('Đã lưu dữ liệu sạch trên thiết bị này')).toBeVisible({ timeout: 60_000 });
+});
+
+test('Excel with two sheets: choose one, clean, save, open again', async ({ page }) => {
+  await create(page);
+  const book = readFileSync(path.resolve(import.meta.dirname, '../fixtures/hrrp_two_sheets.xlsx'));
+  await upload(page, csv('hrrp.xlsx', book));
+  await expect(page.getByRole('heading', { name: 'Dùng trang tính nào?' })).toBeVisible({ timeout: 30_000 });
+  await axe(page);
+  await page.screenshot({ path: 'test-results/sheets.png' });
+  await page.getByLabel('HRRP').check();
+  await page.getByRole('button', { name: 'Tiếp tục' }).click();
+  await expect(page.getByText('hrrp.xlsx, 18.330 dòng, 10 cột')).toBeVisible({ timeout: 60_000 });
+  await page.getByRole('main').getByRole('link', { name: 'Làm sạch' }).click();
+  // Excel stores real dates, so there is no day or month question.
+  await page.getByRole('button', { name: 'Dùng dữ liệu này' }).click({ timeout: 60_000 });
+  await expect(page.getByText('data/clean/cms-readmissions.csv')).toBeVisible({ timeout: 30_000 });
+  const clean = await read(page, 'projects/cms-readmissions/data/clean/cms-readmissions.csv');
+  expect(clean.trim().split('\n')).toHaveLength(18_331);
+  expect(clean).toContain(',010001,AL,');
+  await page.reload();
+  await expect(page.getByRole('button', { name: /^Hoàn tác: Đổi N\/A/ })).toBeVisible({ timeout: 60_000 });
+});
+
+test('JSON and tab-separated files open like CSV', async ({ page }) => {
+  await create(page);
+  await upload(page, csv('a.json', '{"data":[{"id":"01","v":1},{"id":"02","v":null}]}'));
+  await expect(page.getByText('a.json, 2 dòng, 2 cột')).toBeVisible({ timeout: 30_000 });
+  await upload(page, csv('b.tsv', 'id\tv\tw\n1\t2\t3\n'));
+  await expect(page.getByText('b.tsv, 1 dòng, 3 cột')).toBeVisible({ timeout: 30_000 });
+  await upload(page, csv('c.json', '[1,2]'));
+  await expect(page.getByRole('alert')).toContainText('không phải một danh sách bản ghi');
+  await expect(page.getByText('b.tsv, 1 dòng, 3 cột')).toBeVisible();
 });

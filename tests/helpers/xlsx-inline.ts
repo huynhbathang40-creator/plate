@@ -4,8 +4,8 @@ import { inspectWorkbook, sheetToCsv } from '../../src/engine/ingest/xlsx.ts';
 import type { XlsxRunner } from '../../src/engine/ingest/xlsx-runner.ts';
 
 export const inlineXlsxRunner: XlsxRunner = {
-  async inspect(bytes) {
-    return inspectWorkbook(new Uint8Array(bytes));
+  async inspect(bytes, sheet) {
+    return inspectWorkbook(new Uint8Array(bytes), sheet ?? null);
   },
   async csv(bytes, a) {
     const raw = new Uint8Array(bytes);

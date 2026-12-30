@@ -1,7 +1,7 @@
-// Runs SheetJS in a dedicated, throw-away worker (docs/08 checklist 12 a-c, finding H3): one fresh worker per parse,
+// Runs the Excel reader in a dedicated, throw-away worker (docs/08 checklist 12 a-c, finding H3): one fresh worker per parse,
 // a 20 s timeout, terminated in every outcome (success, error, timeout, crash), so a polluted prototype or a ReDoS dies
 // with it. Only plain data comes back (strings, numbers, arrays, one ArrayBuffer of CSV text), validated here, never a
-// SheetJS object. This file does not import `xlsx`; the parser lives in `xlsx.ts`, loaded only by `xlsx-worker.ts`.
+// parser object. The parser lives in `xlsx.ts`, loaded only by `xlsx-worker.ts`.
 //
 // Where the worker is spawned: the engine worker spawns it (nested worker, `new Worker(new URL(...), {type:'module'})`).
 // Nested workers: Chromium 69+, Firefox 114+, Safari 15.5+ (module workers inside workers need the same). On a browser
@@ -13,7 +13,7 @@ import { EngineError } from '../errors.ts';
 export const XLSX_TIMEOUT_MS = 20_000;
 
 export type XlsxJob =
-  | { op: 'inspect' }
+  | { op: 'inspect'; sheet?: string | null }
   | { op: 'csv'; sheet: string | null; headerRow: number; sampleRows: number | null };
 
 export interface XlsxInspectResult {
@@ -34,7 +34,7 @@ export interface XlsxCsvResult {
 export type XlsxRequest = { job: XlsxJob; bytes: ArrayBuffer };
 export type XlsxReply =
   | { ok: true; result: XlsxInspectResult | XlsxCsvResult }
-  | { ok: false; code: ErrorCode; message: string };
+  | { ok: false; code: ErrorCode; message: string; details?: EngineError['details'] };
 
 /** The part of `Worker` the runner uses, so tests can pass a fake. */
 export interface WorkerLike {
@@ -46,7 +46,7 @@ export interface WorkerLike {
 }
 
 export interface XlsxRunner {
-  inspect(bytes: ArrayBuffer): Promise<XlsxInspectResult>;
+  inspect(bytes: ArrayBuffer, sheet?: string | null): Promise<XlsxInspectResult>;
   csv(bytes: ArrayBuffer, args: { sheet: string | null; headerRow: number; sampleRows: number | null }): Promise<XlsxCsvResult>;
 }
 
@@ -102,7 +102,7 @@ export function createXlsxRunner(opts: { spawn(): WorkerLike; timeoutMs?: number
         finish(() => {
           try {
             if (reply && reply.ok === true) resolve(plainResult(job, reply.result));
-            else if (reply && reply.ok === false) reject(new EngineError(reply.code, String(reply.message).slice(0, 300), null));
+            else if (reply && reply.ok === false) reject(new EngineError(reply.code, String(reply.message).slice(0, 300), reply.details ?? null));
             else reject(new EngineError('PARSE_FAILED', 'The Excel reader returned an unexpected answer.', null));
           } catch (err) {
             reject(err);
@@ -122,7 +122,7 @@ export function createXlsxRunner(opts: { spawn(): WorkerLike; timeoutMs?: number
   }
 
   return {
-    inspect: (bytes) => run({ op: 'inspect' }, bytes) as Promise<XlsxInspectResult>,
+    inspect: (bytes, sheet) => run(sheet == null ? { op: 'inspect' } : { op: 'inspect', sheet }, bytes) as Promise<XlsxInspectResult>,
     csv: (bytes, a) => run({ op: 'csv', ...a }, bytes) as Promise<XlsxCsvResult>,
   };
 }

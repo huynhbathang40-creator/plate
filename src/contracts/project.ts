@@ -19,6 +19,8 @@ export const loadOptionsSchema = z
     delimiter: z.string().min(1).max(4).nullable(),
     encoding: z.string().max(32),
     header_row: z.number().int().min(1),
+    /** Excel only. Projects made before Excel support have no such field. */
+    sheet: z.string().min(1).max(255).nullable().default(null),
   })
   .strict();
 export type LoadOptions = z.infer<typeof loadOptionsSchema>;

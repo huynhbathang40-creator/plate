@@ -1,99 +1,223 @@
-// The only file that imports SheetJS (`xlsx` 0.18.5 for development; the release must vendor 0.20.x, build contract §7).
-// Excel goes through Mise's own typed-cell writer, not `sheet_to_csv`, so DuckDB and Power Query's `Excel.Workbook`
-// see the same cells (docs/02 "Excel files: the SheetJS export contract"). Runs in the worker, on the user's file only.
-import * as XLSX from 'xlsx';
+// Plate's own reader for .xlsx and .xlsm: a ZIP of XML files. It reads cell values only, never formulas, macros or links,
+// and runs in a throw-away worker (xlsx-runner.ts). Every sheet becomes CSV text, so DuckDB sees one kind of input.
+import { unzipSync, strFromU8 } from 'fflate';
 import { EngineError } from '../errors.ts';
 import { detectHeaderRow, uniqueHeaders } from './header.ts';
 
-type Cell = { t?: string; v?: unknown; z?: string } | undefined;
+/** Unpacked size at which a browser tab runs out of string memory; it also stops a small file that unpacks to gigabytes. */
+export const MAX_UNPACKED = 400 * 1024 * 1024;
+const MAX_COLUMNS = 16_384;
 
-interface SheetData {
-  /** Rows of cell objects, from the first used row. */
-  rows: Cell[][];
-  date1904: boolean;
+const unreadable = () => new EngineError('PARSE_FAILED', 'This does not look like a readable Excel workbook.', null);
+
+/** .xlsx is a ZIP (`PK\x03\x04`). Old .xls files and password-protected workbooks are OLE2 (`D0 CF 11 E0`). */
+function requireWorkbook(b: Uint8Array): void {
+  if (b[0] === 0xd0 && b[1] === 0xcf && b[2] === 0x11 && b[3] === 0xe0)
+    throw new EngineError('UNSUPPORTED_FILE', 'Old .xls and password-protected workbooks are not supported.', { reason: 'ole' });
+  if (!(b[0] === 0x50 && b[1] === 0x4b && b[2] === 0x03 && b[3] === 0x04))
+    throw new EngineError('UNSUPPORTED_FILE', 'This is not an Excel workbook (.xlsx).', null);
 }
 
-const READ_OPTS = {
-  type: 'array' as const,
-  dense: true,
-  cellDates: false,
-  cellNF: true,
-  cellText: false,
-  cellFormula: false,
-  cellStyles: false,
+// -- XML ---------------------------------------------------------------------------------------------------------------
+
+const ENTITY: Record<string, string> = { lt: '<', gt: '>', amp: '&', quot: '"', apos: "'" };
+const fromCode = (n: number) => (n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : '');
+const decode = (s: string): string =>
+  s.includes('&')
+    ? s.replace(/&(?:#x([0-9a-f]{1,6})|#(\d{1,7})|(\w{2,4}));/gi, (all, hex?: string, dec?: string, name?: string) =>
+        hex ? fromCode(parseInt(hex, 16)) : dec ? fromCode(Number(dec)) : (ENTITY[name as string] ?? all),
+      )
+    : s;
+/** Excel writes control characters in text as `_x000D_`. */
+const unescapeText = (s: string): string =>
+  s.includes('_x') ? s.replace(/_x([0-9a-f]{4})_/gi, (_, h: string) => String.fromCharCode(parseInt(h, 16))) : s;
+
+function attr(tag: string, name: string): string | null {
+  const m = new RegExp(`\\s(?:\\w+:)?${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`).exec(tag);
+  return m ? decode(m[1] ?? m[2] ?? '') : null;
+}
+
+interface Events {
+  /** `tag` is everything between `<` and `>`. Return false to stop reading. */
+  open?(name: string, tag: string): boolean | void;
+  close?(name: string): boolean | void;
+  text?(s: string): void;
+}
+
+/** One pass over the document, without building a tree. Names come without their namespace prefix. */
+function scan(xml: string, on: Events): void {
+  let at = 0;
+  while (at < xml.length) {
+    const lt = xml.indexOf('<', at);
+    if (lt < 0) return;
+    if (lt > at) on.text?.(decode(xml.slice(at, lt)));
+    if (xml.startsWith('<!--', lt)) {
+      const end = xml.indexOf('-->', lt);
+      if (end < 0) throw unreadable();
+      at = end + 3;
+      continue;
+    }
+    if (xml.startsWith('<![CDATA[', lt)) {
+      const end = xml.indexOf(']]>', lt);
+      if (end < 0) throw unreadable();
+      on.text?.(xml.slice(lt + 9, end));
+      at = end + 3;
+      continue;
+    }
+    let gt = xml.indexOf('>', lt);
+    // A `>` inside a quoted attribute does not end the tag.
+    while (gt >= 0 && ((xml.slice(lt, gt).split('"').length - 1) & 1) === 1) gt = xml.indexOf('>', gt + 1);
+    if (gt < 0) throw unreadable();
+    at = gt + 1;
+    const c = xml.charCodeAt(lt + 1);
+    if (c === 0x3f || c === 0x21) continue; // <?xml ?> and <!DOCTYPE>: entities declared there are never expanded
+    const closing = c === 0x2f;
+    const tag = xml.slice(lt + (closing ? 2 : 1), gt);
+    const full = /^[^\s/]+/.exec(tag)?.[0] ?? '';
+    const name = full.slice(full.indexOf(':') + 1);
+    if (closing) {
+      if (on.close?.(name) === false) return;
+    } else {
+      if (on.open?.(name, tag) === false) return;
+      if (tag.endsWith('/') && on.close?.(name) === false) return;
+    }
+  }
+}
+
+// -- Workbook ----------------------------------------------------------------------------------------------------------
+
+interface Book {
+  sheets: { name: string; path: string }[];
+  date1904: boolean;
+  read(path: string): string | null;
+}
+
+function openBook(bytes: Uint8Array): Book {
+  requireWorkbook(bytes);
+  const read = (path: string): string | null => {
+    let tooBig = false;
+    let files: Record<string, Uint8Array>;
+    try {
+      files = unzipSync(bytes, {
+        filter: (f) => {
+          if (f.name.replace(/^\//, '').toLowerCase() !== path.toLowerCase()) return false;
+          if (f.originalSize > MAX_UNPACKED) tooBig = true;
+          return !tooBig;
+        },
+      });
+    } catch {
+      throw unreadable();
+    }
+    if (tooBig) throw new EngineError('OUT_OF_MEMORY', 'This sheet is too large for the browser.', null);
+    const data = Object.values(files)[0];
+    return data ? strFromU8(data).replace(/^\ufeff/, '') : null;
+  };
+  const rels = (path: string) => {
+    const out = new Map<string, { target: string; type: string }>();
+    scan(read(path) ?? '', {
+      open: (n, t) => {
+        if (n === 'Relationship') out.set(attr(t, 'Id') ?? '', { target: attr(t, 'Target') ?? '', type: attr(t, 'Type') ?? '' });
+      },
+    });
+    return out;
+  };
+  const main = [...rels('_rels/.rels').values()].find((r) => r.type.endsWith('/officeDocument'))?.target.replace(/^\//, '') ?? 'xl/workbook.xml';
+  if (main.endsWith('.bin')) throw new EngineError('UNSUPPORTED_FILE', 'Binary workbooks (.xlsb) are not supported.', { reason: 'ole' });
+  const xml = read(main);
+  if (xml === null) throw unreadable();
+  const folder = main.includes('/') ? main.slice(0, main.lastIndexOf('/') + 1) : '';
+  const links = rels(`${folder}_rels/${main.slice(folder.length)}.rels`);
+  const book: Book = { sheets: [], date1904: false, read };
+  scan(xml, {
+    open: (n, t) => {
+      if (n === 'workbookPr') book.date1904 = /^(1|true)$/.test(attr(t, 'date1904') ?? '');
+      if (n !== 'sheet') return;
+      const link = links.get(/\s\w+:id\s*=\s*["']([^"']*)["']/.exec(t)?.[1] ?? '');
+      // Chart sheets have no cells.
+      if (!link || !link.type.endsWith('/worksheet')) return;
+      const target = link.target.startsWith('/') ? link.target.slice(1) : folder + link.target.replace(/^\.\//, '');
+      book.sheets.push({ name: attr(t, 'name') ?? '', path: target });
+    },
+  });
+  if (book.sheets.length === 0) throw new EngineError('UNSUPPORTED_FILE', 'The workbook has no sheets.', null);
+  return book;
+}
+
+const partOf = (book: Book, file: string) => {
+  const first = book.sheets[0]!.path;
+  return book.read(first.slice(0, first.lastIndexOf('/', first.lastIndexOf('/') - 1) + 1) + file);
 };
 
-function wrapReadError(e: unknown): never {
-  const msg = e instanceof Error ? e.message : String(e);
-  if (/password|encrypt/i.test(msg))
-    throw new EngineError('UNSUPPORTED_FILE', 'Password-protected files are not supported.', null);
-  throw new EngineError('PARSE_FAILED', 'This does not look like a readable Excel workbook.', null);
+function sharedStrings(book: Book): string[] {
+  const out: string[] = [];
+  let text = '';
+  let inText = false;
+  let phonetic = false;
+  scan(partOf(book, 'sharedStrings.xml') ?? '', {
+    open: (n) => {
+      if (n === 'si') text = '';
+      else if (n === 'rPh') phonetic = true;
+      else if (n === 't') inText = !phonetic;
+    },
+    close: (n) => {
+      if (n === 'si') out.push(unescapeText(text));
+      else if (n === 'rPh') phonetic = false;
+      else if (n === 't') inText = false;
+    },
+    text: (s) => {
+      if (inText) text += s;
+    },
+  });
+  return out;
 }
 
-/** A workbook is a ZIP (`PK\x03\x04`, .xlsx) or an OLE2 file (`D0 CF 11 E0`, .xls). SheetJS would read anything as text. */
-export function looksLikeWorkbook(b: Uint8Array): boolean {
-  const zip = b[0] === 0x50 && b[1] === 0x4b && b[2] === 0x03 && b[3] === 0x04;
-  const ole = b[0] === 0xd0 && b[1] === 0xcf && b[2] === 0x11 && b[3] === 0xe0;
-  return zip || ole;
+export type DateKind = 'date' | 'time' | null;
+
+/** What a number format shows: a date (with or without a time), a time of day, or a plain number. */
+export function dateKind(format: string): DateKind {
+  const f = (format.split(';')[0] ?? '')
+    .replace(/"[^"]*"|\\.|_.|\*./g, '')
+    .replace(/\[(?![hms]+\])[^\]]*\]/gi, '')
+    .replace(/general/gi, '')
+    .toLowerCase();
+  if (/[dy]/.test(f)) return 'date';
+  if (/[hs]/.test(f)) return 'time';
+  return /m/.test(f) ? 'date' : null;
 }
 
-function requireWorkbook(bytes: Uint8Array): void {
-  if (!looksLikeWorkbook(bytes)) throw new EngineError('UNSUPPORTED_FILE', 'This is not an Excel workbook (.xlsx or .xls).', null);
+const builtinKind = (id: number): DateKind =>
+  (id >= 14 && id <= 17) || id === 22 || (id >= 27 && id <= 31) || id === 36 || (id >= 50 && id <= 58)
+    ? 'date'
+    : (id >= 18 && id <= 21) || (id >= 32 && id <= 35) || (id >= 45 && id <= 47)
+      ? 'time'
+      : null;
+
+function cellStyles(book: Book): DateKind[] {
+  const custom = new Map<number, DateKind>();
+  const out: DateKind[] = [];
+  let inXfs = false;
+  scan(partOf(book, 'styles.xml') ?? '', {
+    open: (n, t) => {
+      if (n === 'numFmt') custom.set(Number(attr(t, 'numFmtId')), dateKind(attr(t, 'formatCode') ?? ''));
+      else if (n === 'cellXfs') inXfs = true;
+      else if (n === 'xf' && inXfs) {
+        const id = Number(attr(t, 'numFmtId') ?? 0);
+        out.push(custom.has(id) ? (custom.get(id) as DateKind) : builtinKind(id));
+      }
+    },
+    close: (n) => (n === 'cellXfs' ? false : undefined),
+  });
+  return out;
 }
 
-/** Sheet names only (fast: nothing else is parsed). */
-export function listSheets(bytes: Uint8Array): string[] {
-  requireWorkbook(bytes);
-  try {
-    return XLSX.read(bytes, { type: 'array', bookSheets: true }).SheetNames;
-  } catch (e) {
-    return wrapReadError(e);
-  }
-}
+// -- Cells -------------------------------------------------------------------------------------------------------------
 
-/** Dense sheets are `ws['!data']` in 0.20 and the sheet itself (an array) in 0.18.5; accept both. */
-function denseRows(ws: unknown): Cell[][] {
-  const w = ws as Record<string, unknown> & Cell[][];
-  const data = (w['!data'] as Cell[][] | undefined) ?? (Array.isArray(w) ? w : undefined);
-  if (!data) return [];
-  const ref = w['!ref'] as string | undefined;
-  if (!ref) return [];
-  const r = XLSX.utils.decode_range(ref);
-  const rows: Cell[][] = [];
-  for (let R = r.s.r; R <= r.e.r; R++) {
-    const src = data[R];
-    const row: Cell[] = [];
-    for (let C = r.s.c; C <= r.e.c; C++) row.push(src ? src[C] : undefined);
-    rows.push(row);
-  }
-  return rows;
-}
+const pad = (n: number, w = 2) => String(n).padStart(w, '0');
 
-function readSheet(bytes: Uint8Array, sheet: string | null, sheetRows: number): { name: string; data: SheetData } {
-  requireWorkbook(bytes);
-  let wb: XLSX.WorkBook;
-  try {
-    const names = sheet === null ? null : [sheet];
-    wb = XLSX.read(bytes, { ...READ_OPTS, ...(names ? { sheets: names } : {}), ...(sheetRows > 0 ? { sheetRows } : {}) });
-  } catch (e) {
-    return wrapReadError(e);
-  }
-  const name = sheet ?? wb.SheetNames[0];
-  if (name === undefined || !wb.Sheets[name])
-    throw new EngineError('UNSUPPORTED_FILE', 'The workbook has no such sheet.', null);
-  return {
-    name,
-    data: { rows: denseRows(wb.Sheets[name]), date1904: Boolean(wb.Workbook?.WBProps?.date1904) },
-  };
-}
-
-const pad = (n: number, w = 2) => String(Math.trunc(n)).padStart(w, '0');
-
-/** The shortest digits that round-trip the double, never an exponent; `-0` is `0` (docs/02 table). */
+/** The shortest digits that round-trip the double, never an exponent; `-0` is `0`. */
 export function plainNumber(n: number): string {
-  if (Object.is(n, -0) || n === 0) return '0';
+  if (n === 0) return '0';
   const s = String(n);
-  if (!/e/i.test(s)) return s;
   const m = /^(-?)(\d)(?:\.(\d+))?e([+-]\d+)$/i.exec(s);
   if (!m) return s;
   const digits = (m[2] as string) + (m[3] ?? '');
@@ -107,34 +231,119 @@ export function plainNumber(n: number): string {
   return (m[1] as string) + body;
 }
 
-/** One cell to its text, or null for empty, error and formula-without-value cells. Counts error cells. */
-export function cellText(cell: Cell, date1904: boolean, stats: { errors: number }): string | null {
-  if (!cell || cell.v === undefined || cell.v === null) return null;
-  switch (cell.t) {
-    case 's':
-      return cell.v === '' ? null : String(cell.v);
-    case 'n': {
-      const v = Number(cell.v);
-      if (!Number.isFinite(v)) return null;
-      if (cell.z && XLSX.SSF.is_date(cell.z)) {
-        const d = XLSX.SSF.parse_date_code(v, { date1904 });
-        if (!d) return plainNumber(v);
-        const day = `${pad(d.y, 4)}-${pad(d.m)}-${pad(d.d)}`;
-        return d.H || d.M || Math.round(d.S) ? `${day} ${pad(d.H)}:${pad(d.M)}:${pad(Math.round(d.S))}` : day;
-      }
-      return plainNumber(v);
-    }
-    case 'b':
-      return cell.v ? 'true' : 'false';
-    case 'e':
-      stats.errors++;
-      return null;
-    default:
-      return cell.v === '' ? null : String(cell.v);
-  }
+/** An Excel day number as ISO text. Excel counts a 29 February 1900 that never existed, hence the shift before day 60. */
+export function serialText(v: number, kind: 'date' | 'time', date1904: boolean): string {
+  if (v < 0 || v > 2_958_466) return plainNumber(v);
+  const seconds = Math.round(v * 86_400);
+  const day = Math.floor(seconds / 86_400);
+  const rest = seconds - day * 86_400;
+  const time = `${pad(Math.floor(rest / 3600))}:${pad(Math.floor(rest / 60) % 60)}:${pad(rest % 60)}`;
+  if (kind === 'time') return day === 0 ? time : plainNumber(v);
+  const epoch = date1904 ? Date.UTC(1904, 0, 1) : Date.UTC(1899, 11, day < 60 ? 31 : 30);
+  const d = new Date(epoch + day * 86_400_000);
+  const date = `${pad(d.getUTCFullYear(), 4)}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+  return rest === 0 ? date : `${date} ${time}`;
 }
 
-const quote = (s: string | null) => (s === null ? '' : '"' + s.replaceAll('"', '""') + '"');
+function columnOf(ref: string): number {
+  let n = 0;
+  for (let i = 0; i < ref.length; i++) {
+    const c = ref.charCodeAt(i) & ~32;
+    if (c < 65 || c > 90) break;
+    n = n * 26 + (c - 64);
+  }
+  return n - 1;
+}
+
+type Grid = (string | null)[][];
+
+/** Rows from the first one with a value. `maxRows` stops early. */
+function readGrid(book: Book, path: string, maxRows: number | null): { grid: Grid; errors: number } {
+  const xml = book.read(path);
+  if (xml === null) throw unreadable();
+  const strings = sharedStrings(book);
+  const kinds = cellStyles(book);
+  const grid: Grid = [];
+  let errors = 0;
+  let first = -1;
+  let rowNo = -1;
+  let row: (string | null)[] = [];
+  let col = -1;
+  let type = 'n';
+  let style = 0;
+  let value: string | null = null;
+  let reading = false;
+
+  const cell = (): string | null => {
+    if (value === null || value === '') return null;
+    switch (type) {
+      case 's':
+        return strings[Number(value)] || null;
+      case 'str':
+      case 'inlineStr':
+        return unescapeText(value);
+      case 'b':
+        return value.trim() === '1' || value.trim() === 'true' ? 'true' : 'false';
+      case 'e':
+        errors++;
+        return null;
+      case 'd':
+        return value.trim().replace('T', ' ').replace(/ 00:00:00(\.0+)?Z?$|Z$/, '');
+      default: {
+        const n = Number(value);
+        if (!Number.isFinite(n)) return value;
+        const kind = kinds[style] ?? null;
+        return kind ? serialText(n, kind, book.date1904) : plainNumber(n);
+      }
+    }
+  };
+
+  scan(xml, {
+    open: (n, t) => {
+      if (n === 'row') {
+        const r = attr(t, 'r');
+        rowNo = r ? Number(r) - 1 : rowNo + 1;
+        row = [];
+        col = -1;
+      } else if (n === 'c') {
+        const r = attr(t, 'r');
+        col = r ? columnOf(r) : col + 1;
+        type = attr(t, 't') ?? 'n';
+        style = Number(attr(t, 's') ?? 0);
+        value = null;
+      } else if (n === 'v' || n === 't') {
+        reading = true;
+        value ??= '';
+      } else if (n === 'rPh') reading = false;
+    },
+    close: (n) => {
+      if (n === 'v' || n === 't') reading = false;
+      else if (n === 'c') {
+        const v = cell();
+        if (v !== null && col >= 0 && col < MAX_COLUMNS) {
+          while (row.length < col) row.push(null);
+          row[col] = v;
+        }
+      } else if (n === 'row' && row.length > 0) {
+        if (first < 0) first = rowNo;
+        const at = rowNo - first;
+        if (at < grid.length || at > 1_048_576) throw unreadable();
+        if (maxRows !== null && at >= maxRows) return false;
+        while (grid.length < at) grid.push([]);
+        grid.push(row);
+      } else if (n === 'sheetData') return false;
+      return undefined;
+    },
+    text: (s) => {
+      if (reading) value += s;
+    },
+  });
+  // A table that starts in column B has no column A.
+  const left = grid.reduce((m, r) => Math.min(m, r.findIndex((c) => c !== null) < 0 ? m : r.findIndex((c) => c !== null)), MAX_COLUMNS);
+  return { grid: left > 0 && left < MAX_COLUMNS ? grid.map((r) => r.slice(left)) : grid, errors };
+}
+
+// -- The two jobs of the worker ----------------------------------------------------------------------------------------
 
 export interface SheetCsv {
   /** UTF-8 CSV bytes: the header row, then every row below it. Every non-NULL field is quoted. */
@@ -152,45 +361,52 @@ export interface SheetInfo {
   header_row: number;
 }
 
-/** Sheet names, the sheet that will be read and the detected header row (first 60 rows only). */
-export function inspectWorkbook(bytes: Uint8Array): SheetInfo {
-  const sheets = listSheets(bytes);
-  if (sheets.length === 0) throw new EngineError('UNSUPPORTED_FILE', 'The workbook has no sheets.', null);
-  const first = sheets[0] as string;
-  const { data } = readSheet(bytes, first, 60);
-  const stats = { errors: 0 };
-  const text = data.rows.map((r) => r.map((c) => cellText(c, data.date1904, stats)));
-  return { sheets, sheet: first, header_row: detectHeaderRow(text) };
+function pickSheet(book: Book, name: string | null) {
+  const s = name === null ? book.sheets[0] : book.sheets.find((x) => x.name === name);
+  if (!s) throw new EngineError('UNSUPPORTED_FILE', 'The workbook has no such sheet.', null);
+  return s;
 }
 
-/** Read one sheet and write it as CSV from the cell types (docs/02 CSV rules). `sampleRows` keeps the first N data rows. */
-export function sheetToCsv(
-  bytes: Uint8Array,
-  sheet: string | null,
-  headerRow: number,
-  sampleRows: number | null,
-): SheetCsv {
-  const { data } = readSheet(bytes, sheet, sampleRows === null ? 0 : headerRow + sampleRows);
-  const stats = { errors: 0 };
-  const grid: (string | null)[][] = data.rows.slice(headerRow - 1).map((r) => r.map((c) => cellText(c, data.date1904, stats)));
-  // Trailing rows and columns that are completely empty (formatted-empty cells) are not data.
-  while (grid.length > 0 && (grid[grid.length - 1] as (string | null)[]).every((c) => c === null)) grid.pop();
-  if (grid.length === 0) throw new EngineError('PARSE_FAILED', 'The sheet is empty below the header row.', null);
-  let width = Math.max(...grid.map((r) => r.length));
-  while (width > 1 && grid.every((r) => (r[width - 1] ?? null) === null)) width--;
-  const { names, problems } = uniqueHeaders((grid[0] as (string | null)[]).slice(0, width).concat(Array(Math.max(0, width - (grid[0] as unknown[]).length)).fill(null)));
-  const lines: string[] = [names.map((n) => quote(n)).join(',')];
-  for (let i = 1; i < grid.length; i++) {
-    const r = grid[i] as (string | null)[];
-    const out: string[] = [];
-    for (let c = 0; c < width; c++) out.push(quote(r[c] ?? null));
-    lines.push(out.join(','));
+/** Sheet names, the sheet that will be read and its detected header row (first 60 rows only). */
+export function inspectWorkbook(bytes: Uint8Array, sheet: string | null = null): SheetInfo {
+  const book = openBook(bytes);
+  const s = pickSheet(book, sheet);
+  const { grid } = readGrid(book, s.path, 60);
+  const width = Math.max(0, ...grid.map((r) => r.length));
+  const even = grid.map((r) => [...r, ...Array<null>(width - r.length).fill(null)]);
+  return { sheets: book.sheets.map((x) => x.name), sheet: s.name, header_row: detectHeaderRow(even) };
+}
+
+const quote = (s: string | null) => (s === null ? '' : '"' + s.replaceAll('"', '""') + '"');
+
+/** One sheet as CSV. `sampleRows` keeps the first N data rows. */
+export function sheetToCsv(bytes: Uint8Array, sheet: string | null, headerRow: number, sampleRows: number | null): SheetCsv {
+  const book = openBook(bytes);
+  const { grid, errors } = readGrid(book, pickSheet(book, sheet).path, sampleRows === null ? null : headerRow + sampleRows);
+  const table = grid.slice(headerRow - 1);
+  if (table.length === 0) throw new EngineError('PARSE_FAILED', 'The sheet is empty below the header row.', { empty: true });
+  const width = table.reduce((m, r) => Math.max(m, r.length), 1);
+  const head = Array.from({ length: width }, (_, i) => table[0]![i] ?? null);
+  const { names, problems } = uniqueHeaders(head);
+  const enc = new TextEncoder();
+  // Encoded in blocks: one string of the whole sheet could pass the longest string a browser allows.
+  const blocks: Uint8Array[] = [enc.encode(names.map(quote).join(',') + '\n')];
+  let lines: string[] = [];
+  for (let i = 1; i < table.length; i++) {
+    const r = table[i]!;
+    let line = '';
+    for (let c = 0; c < width; c++) line += (c ? ',' : '') + quote(r[c] ?? null);
+    lines.push(line);
+    if (lines.length === 20_000 || i === table.length - 1) {
+      blocks.push(enc.encode(lines.join('\n') + '\n'));
+      lines = [];
+    }
   }
-  return {
-    bytes: new TextEncoder().encode(lines.join('\n') + '\n'),
-    names,
-    header_problems: problems,
-    rows: grid.length - 1,
-    error_cells: stats.errors,
-  };
+  const out = new Uint8Array(blocks.reduce((n, b) => n + b.length, 0));
+  let at = 0;
+  for (const b of blocks) {
+    out.set(b, at);
+    at += b.length;
+  }
+  return { bytes: out, names, header_problems: problems, rows: table.length - 1, error_cells: errors };
 }

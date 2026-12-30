@@ -82,13 +82,16 @@ const S = {
   'domain.other': ['Lĩnh vực khác', 'Other'],
 
   'data.title': ['Chọn file dữ liệu', 'Choose a data file'],
-  'data.limit': ['File CSV, tối đa {mb} MB.', 'CSV files, up to {mb} MB.'],
+  'data.limit': ['Nhận CSV, TSV và TXT tối đa {text} MB; Excel (XLSX, XLSM) và JSON tối đa {whole} MB.', 'CSV, TSV and TXT up to {text} MB; Excel (XLSX, XLSM) and JSON up to {whole} MB.'],
   'data.copy': ['Plate giữ một bản sao trong thư mục dự án và không sửa file gốc.', 'Plate keeps a copy in the project folder and never edits the original.'],
-  'data.pick': ['Chọn file CSV', 'Choose CSV file'],
+  'data.pick': ['Chọn file', 'Choose file'],
   'data.replace': ['Đổi file khác', 'Use another file'],
   'data.replace.ask': ['Đổi file sẽ bỏ các bước làm sạch hiện tại. File cũ vẫn còn trong thư mục.', 'A new file clears the current cleaning steps. The old file stays in the folder.'],
   'data.replace.yes': ['Chọn file mới', 'Choose new file'],
   'data.cancel': ['Giữ file này', 'Keep this file'],
+  'sheet.title': ['Dùng trang tính nào?', 'Which sheet do you want to use?'],
+  'sheet.body': ['{file} có {n} trang tính. Mỗi dự án dùng một trang.', '{file} has {n} sheets. A project uses one of them.'],
+  'sheet.cancel': ['Không dùng file này', 'Do not use this file'],
   'data.score': ['Chất lượng {score} trên 100', 'Quality {score} out of 100'],
   'data.meta': ['{file}, {rows} dòng, {cols} cột', '{file}, {rows} rows, {cols} columns'],
   'data.found': ['Cần xem lại', 'Needs attention'],
@@ -110,10 +113,14 @@ const S = {
   'busy.clean': ['Đang làm sạch…', 'Cleaning…'],
   'busy.save': ['Đang lưu…', 'Saving…'],
 
-  'err.type': ['File này không phải CSV. Hãy chọn file có đuôi .csv.', 'This is not a CSV file. Choose a file ending in .csv.'],
-  'err.excel': [
-    'Bản này chưa đọc file Excel. Trong Excel, chọn File, Save As, CSV UTF-8, rồi chọn file CSV đó.',
-    'This version does not read Excel files yet. In Excel choose File, Save As, CSV UTF-8, then pick that CSV.',
+  'err.type': ['Plate chưa đọc được loại file này. Hãy dùng CSV, TSV, TXT, XLSX, XLSM hoặc JSON.', 'Plate cannot read this type of file. Use CSV, TSV, TXT, XLSX, XLSM or JSON.'],
+  'err.old_excel': [
+    'File Excel này là định dạng cũ hoặc có mật khẩu. Hãy mở bằng Excel hoặc Numbers, bỏ mật khẩu, rồi lưu lại thành .xlsx.',
+    'This Excel file is in an old format or has a password. Open it in Excel or Numbers, remove the password and save it as .xlsx.',
+  ],
+  'err.json_shape': [
+    'File JSON này không phải một danh sách bản ghi, nên không đổi thành bảng được.',
+    'This JSON file is not a list of records, so it cannot become a table.',
   ],
   'err.empty': ['File không có dòng dữ liệu nào. Hãy kiểm tra lại file hoặc tải lại từ nguồn.', 'The file has no rows of data. Check it or download it again.'],
   'err.too_large': [

@@ -22,7 +22,7 @@ export async function inspect(
   const bytes = new Uint8Array(p.bytes);
   if (p.kind === 'xlsx') {
     const size = bytes.byteLength;
-    const info = await (ctx.xlsx ?? browserXlsxRunner).inspect(p.bytes); // parsed in its own worker (H3)
+    const info = await (ctx.xlsx ?? browserXlsxRunner).inspect(p.bytes, p.sheet ?? null); // parsed in its own worker (H3)
     return {
       kind: 'xlsx',
       size,

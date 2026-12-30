@@ -27,10 +27,12 @@ npm run check
 ## Use it from GitHub Pages
 
 Every push to `main` publishes the app. MacBook: open the site in Chrome and choose the `plate` folder. iPhone (iOS 26 or
-later): open it in Safari, then Share > Add to Home Screen. On the iPhone, projects are kept inside that app only, and files
-may be up to 50 MB. Nothing is uploaded, so projects do not sync between devices.
+later): open it in Safari, then Share > Add to Home Screen. On the iPhone, projects are kept inside that app only, and limits
+are lower. Nothing is uploaded, so projects do not sync between devices.
 
 ## Limits
 
-- CSV files up to 500 MB. Excel files must be saved as CSV first.
+- CSV, TSV and TXT up to 500 MB. XLSX, XLSM, JSON and JSON Lines up to 50 MB. On a phone: 50 MB and 10 MB.
+- Old .xls files and workbooks with a password must be saved as .xlsx first.
+- One sheet per project. Formulas are read as their last saved values.
 - Only Chrome on a computer can save to a folder. Other browsers keep projects in their own storage.

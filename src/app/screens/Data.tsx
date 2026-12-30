@@ -4,13 +4,14 @@ import type { Project } from '../../contracts/project.ts';
 import { gapsByColumn, problems } from '../lib/headline.ts';
 import { ErrorNote } from '../parts.tsx';
 import { useStore } from '../store/observable.ts';
-import { CSV_LIMIT, pickFile, work } from '../store/work.ts';
+import { ACCEPT, cancelSheets, pickFile, TEXT_LIMIT, WHOLE_LIMIT, work } from '../store/work.ts';
 import { useText } from '../strings.ts';
 
 const SHOWN = 4;
+const MB = 1024 * 1024;
 
 export function Data({ project }: { project: Project }) {
-  const { profile, busy, error, recipe } = useStore(work);
+  const { profile, busy, error, recipe, sheets } = useStore(work);
   const { t, num } = useText();
   const input = useRef<HTMLInputElement>(null);
   const [asking, setAsking] = useState(false);
@@ -19,7 +20,7 @@ export function Data({ project }: { project: Project }) {
     <input
       ref={input}
       type="file"
-      accept=".csv,.tsv,.txt"
+      accept={ACCEPT}
       className="hidden"
       tabIndex={-1}
       aria-label={t('data.pick')}
@@ -31,8 +32,10 @@ export function Data({ project }: { project: Project }) {
       }}
     />
   );
-  const limit = `${t('data.limit', { mb: CSV_LIMIT / 1024 / 1024 })} ${t('data.copy')}`;
+  const limit = `${t('data.limit', { text: TEXT_LIMIT / MB, whole: WHOLE_LIMIT / MB })} ${t('data.copy')}`;
   const d = project.data;
+
+  if (sheets) return <SheetChoice key={sheets.file.name} file={sheets.file} names={sheets.names} />;
 
   if (!d || error?.kind === 'raw_missing')
     return (
@@ -116,6 +119,37 @@ export function Data({ project }: { project: Project }) {
         </section>
       )}
       <p className="note">{limit}</p>
+    </>
+  );
+}
+
+function SheetChoice({ file, names }: { file: File; names: string[] }) {
+  const { t } = useText();
+  const [name, setName] = useState<string | null>(null);
+  return (
+    <>
+      <h1>{t('sheet.title')}</h1>
+      <p className="lead">{t('sheet.body', { file: file.name, n: names.length })}</p>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (name !== null) void pickFile(file, name);
+        }}
+      >
+        <fieldset>
+          <legend className="hidden">{t('sheet.title')}</legend>
+          {names.map((n) => (
+            <label key={n} className="option">
+              <input type="radio" name="sheet" value={n} checked={name === n} onChange={() => setName(n)} />
+              <span>{n}</span>
+            </label>
+          ))}
+        </fieldset>
+        <div className="actions" style={{ marginTop: 0 }}>
+          <button type="submit" className="btn" disabled={name === null}>{t('ask.next')}</button>
+          <button type="button" className="text-btn" onClick={cancelSheets}>{t('sheet.cancel')}</button>
+        </div>
+      </form>
     </>
   );
 }

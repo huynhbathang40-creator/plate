@@ -19,5 +19,5 @@ Viktor's decisions. They override every other file. Add new rows; never rewrite 
 | D13 | 2026-12-30 | Style: Minimalism with the Mocha palette. Rules are in `docs/ux/visual-system.md`. |
 | D14 | 2026-12-30 | Logo A: "plate" drawn in one line weight with a filled dot in the p. Claude's pick after "okie hãy tiến hành"; Viktor can still change it. |
 | D15 | 2026-12-30 | The app runs from the MacBook with `node start.mjs` (localhost only). Its security policy blocks requests to any other address. |
-| D16 | 2026-12-30 | CSV only for now. The Excel library reused from Mise (SheetJS 0.18.5) has known vulnerabilities, so Excel files are refused until Viktor chooses a replacement. |
+| D16 | 2026-12-30 | Viktor wants many file types. Plate reads CSV, TSV, TXT, XLSX, XLSM, JSON and JSON Lines. Excel uses Plate's own small reader (`src/engine/ingest/xlsx.ts`, values only) instead of SheetJS 0.18.5, which has known vulnerabilities and now only writes test workbooks. |
 | D17 | 2026-12-30 | Viktor wants Plate on GitHub so he can use it on the MacBook and the iPhone. This replaces D7. GitHub Pages serves the app; projects are never uploaded and do not sync between devices. |

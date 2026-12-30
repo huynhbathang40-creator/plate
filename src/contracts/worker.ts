@@ -48,7 +48,15 @@ export const workerMethods = {
       .strict(),
   },
   inspectFile: {
-    params: z.object({ bytes, file_name: z.string().max(255), kind: fileKind }).strict(),
+    params: z
+      .object({
+        bytes,
+        file_name: z.string().max(255),
+        kind: fileKind,
+        /** Excel: detect the header row on this sheet instead of the first. */
+        sheet: z.string().max(255).optional(),
+      })
+      .strict(),
     result: z
       .object({
         kind: fileKind,

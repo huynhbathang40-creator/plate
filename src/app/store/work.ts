@@ -6,6 +6,8 @@ import type { Recipe } from '../../contracts/recipe.ts';
 import type { WorkerResult } from '../../contracts/worker.ts';
 import { healthConfig } from '../../engine/config/index.ts';
 import { SIZE_LIMITS } from '../../engine/ingest/limits.ts';
+import { EngineError } from '../../engine/errors.ts';
+import { jsonToCsv } from '../../engine/ingest/json.ts';
 import { buildAutoCleanRecipe, type AutoCleanAnswers } from '../../engine/recipe/autoclean.ts';
 import { withEffectiveSteps } from '../../engine/recipe/run.ts';
 import { EngineCallError, engine, restartEngine } from '../engine-client.ts';
@@ -15,7 +17,7 @@ import { createStore } from './observable.ts';
 import * as files from './project-files.ts';
 
 export type WorkError =
-  | { kind: 'type' | 'excel' | 'empty' | 'unreadable' | 'memory' | 'raw_missing' | 'clean' | 'save' | 'not_found' }
+  | { kind: 'type' | 'old_excel' | 'json_shape' | 'empty' | 'unreadable' | 'memory' | 'raw_missing' | 'clean' | 'save' | 'not_found' }
   | { kind: 'too_large'; size: number; limit: number };
 export type Question = { kind: 'date' | 'number'; column: string; candidates: readonly string[] };
 export type AppliedSteps = WorkerResult<'applyRecipe'>['steps'];
@@ -32,6 +34,8 @@ export interface WorkState {
   steps: AppliedSteps;
   undone: boolean;
   questions: Question[];
+  /** A workbook with several sheets waits for a choice. */
+  sheets: { file: File; names: string[] } | null;
 }
 
 const EMPTY: WorkState = {
@@ -45,9 +49,18 @@ const EMPTY: WorkState = {
   steps: [],
   undone: false,
   questions: [],
+  sheets: null,
 };
-/** Phones have far less memory for the engine, so the limit is lower without folder access. */
-export const CSV_LIMIT = (typeof window !== 'undefined' && !window.showDirectoryPicker ? SIZE_LIMITS.mobile : SIZE_LIMITS.desktop).csv;
+type Kind = 'csv' | 'xlsx' | 'json';
+const KINDS: Record<string, Kind> = { csv: 'csv', tsv: 'csv', txt: 'csv', xlsx: 'xlsx', xlsm: 'xlsx', json: 'json', jsonl: 'json', ndjson: 'json' };
+export const ACCEPT = Object.keys(KINDS).map((e) => `.${e}`).join(',');
+const extOf = (name: string) => name.toLowerCase().split('.').pop() ?? '';
+
+/** Phones have far less memory for the engine, so limits are lower without folder access. */
+const sizes = typeof window !== 'undefined' && !window.showDirectoryPicker ? SIZE_LIMITS.mobile : SIZE_LIMITS.desktop;
+export const TEXT_LIMIT = sizes.csv;
+/** Excel and JSON are read whole into memory before they become a table. */
+export const WHOLE_LIMIT = sizes.xlsx;
 export const work = createStore<WorkState>(EMPTY);
 
 let answers: AutoCleanAnswers = {};
@@ -57,7 +70,10 @@ let turn = 0;
 const now = () => new Date().toISOString();
 
 function fromEngine(e: unknown, fallback: WorkError): WorkError {
-  if (e instanceof EngineCallError) {
+  if (e instanceof EngineCallError || e instanceof EngineError) {
+    if (e.details?.reason === 'ole') return { kind: 'old_excel' };
+    if (e.details?.reason === 'json_shape') return { kind: 'json_shape' };
+    if (e.details?.empty === true) return { kind: 'empty' };
     if (e.code === 'OUT_OF_MEMORY') return { kind: 'memory' };
     if (e.code === 'PARSE_FAILED' || e.code === 'UNSUPPORTED_FILE') return { kind: 'unreadable' };
   }
@@ -75,18 +91,26 @@ async function save(patch: Partial<Project>): Promise<void> {
 
 /** Puts a file into the engine and scores it. Nothing is written to the folder here. */
 async function read(file: File, load: NonNullable<Project['data']>['load'] | null) {
-  const name = file.name;
+  const type = KINDS[extOf(file.name)] ?? 'csv';
+  const kind = type === 'xlsx' ? 'xlsx' : 'csv';
+  let source: Blob = file;
   let l = load;
+  if (type === 'json') {
+    const r = jsonToCsv(await file.text());
+    if (r.rows === 0) return null;
+    source = new Blob([r.csv]);
+    l = { delimiter: ',', encoding: 'utf-8', header_row: 1, sheet: null };
+  }
   if (!l) {
-    const i = await engine.inspectFile({ bytes: await file.arrayBuffer(), file_name: name, kind: 'csv' });
-    l = { delimiter: i.delimiter, encoding: i.encoding, header_row: i.header_row };
+    const i = await engine.inspectFile({ bytes: await source.arrayBuffer(), file_name: file.name, kind });
+    if (i.sheets.length > 1) return { sheets: i.sheets };
+    l = { delimiter: i.delimiter, encoding: i.encoding, header_row: i.header_row, sheet: i.sheets[0] ?? null };
   }
   const loaded = await engine.loadFile({
-    bytes: await file.arrayBuffer(),
-    file_name: name,
-    kind: 'csv',
+    bytes: await source.arrayBuffer(),
+    file_name: file.name,
+    kind,
     ...l,
-    sheet: null,
     sample_rows: null,
   });
   if (loaded.rows === 0) return null;
@@ -97,6 +121,8 @@ async function run(recipe: Recipe): Promise<void> {
   const applied = await engine.applyRecipe({ recipe });
   work.set({ recipe: withEffectiveSteps(recipe, applied), steps: applied.steps, cleanProfile: applied.profile });
 }
+
+export const cancelSheets = () => work.set({ sheets: null });
 
 export async function openProject(slug: string, force = false): Promise<void> {
   if (!force && work.get().slug === slug) return;
@@ -117,7 +143,7 @@ export async function openProject(slug: string, force = false): Promise<void> {
     if (!file) return work.set({ busy: null, error: { kind: 'raw_missing' } });
     const r = await read(file, project.data.load);
     if (mine !== turn) return;
-    if (!r) return work.set({ busy: null, error: { kind: 'empty' } });
+    if (!r || 'sheets' in r) return work.set({ busy: null, error: { kind: 'empty' } });
     work.set({ profile: r.profile });
     const recipe = await files.readRecipe(root(), slug);
     if (mine !== turn) return;
@@ -129,25 +155,36 @@ export async function openProject(slug: string, force = false): Promise<void> {
   }
 }
 
-export async function pickFile(file: File): Promise<boolean> {
+export async function pickFile(file: File, sheet: string | null = null): Promise<boolean> {
   const slug = work.get().slug;
   if (!slug || work.get().busy) return false;
-  const ext = file.name.toLowerCase().split('.').pop() ?? '';
+  const ext = extOf(file.name);
+  const type = KINDS[ext];
   const refuse = (error: WorkError) => {
-    work.set({ error });
+    work.set({ error, sheets: null });
     return false;
   };
-  if (ext === 'xlsx' || ext === 'xls') return refuse({ kind: 'excel' });
-  if (!['csv', 'tsv', 'txt'].includes(ext)) return refuse({ kind: 'type' });
+  if (ext === 'xls' || ext === 'xlsb') return refuse({ kind: 'old_excel' });
+  if (!type) return refuse({ kind: 'type' });
   if (file.size === 0) return refuse({ kind: 'empty' });
-  if (file.size > CSV_LIMIT) return refuse({ kind: 'too_large', size: file.size, limit: CSV_LIMIT });
+  const limit = type === 'csv' ? TEXT_LIMIT : WHOLE_LIMIT;
+  if (file.size > limit) return refuse({ kind: 'too_large', size: file.size, limit });
 
   const mine = turn;
-  work.set({ busy: 'read', error: null });
+  work.set({ busy: 'read', error: null, sheets: null });
   let failure: WorkError = { kind: 'unreadable' };
   try {
-    const r = await read(file, null);
+    let load = null;
+    if (sheet !== null) {
+      const i = await engine.inspectFile({ bytes: await file.arrayBuffer(), file_name: file.name, kind: 'xlsx', sheet });
+      load = { delimiter: null, encoding: i.encoding, header_row: i.header_row, sheet };
+    }
+    const r = await read(file, load);
     if (mine !== turn) return false;
+    if (r && 'sheets' in r && r.sheets) {
+      work.set({ busy: null, sheets: { file, names: r.sheets } });
+      return false;
+    }
     if (!r) throw new EngineCallError('CANCELLED', 'no rows');
     failure = { kind: 'save' };
     const name = await files.saveRaw(root(), slug, file);
@@ -205,7 +242,13 @@ export const startClean = (): Promise<void> =>
     const r = buildAutoCleanRecipe(profile, answers, {
       name: project.slug,
       created: now(),
-      source: { kind: 'csv', delimiter: load.delimiter ?? ',', encoding: load.encoding, header_row: load.header_row, sheet: null },
+      source: {
+        kind: load.sheet === null ? 'csv' : 'xlsx',
+        delimiter: load.sheet === null ? (load.delimiter ?? ',') : null,
+        encoding: load.encoding,
+        header_row: load.header_row,
+        sheet: load.sheet,
+      },
       tokens: healthConfig.tokens.missing,
     });
     if (!r.ok) {
