@@ -31,6 +31,10 @@ const read = (page: Page, file: string) =>
     return (await (await d.getFileHandle(parts.at(-1)!)).getFile()).text();
   }, file);
 
+const toData = async (page: Page) => {
+  await page.getByRole('navigation', { name: 'Các bước của dự án' }).getByRole('link', { name: 'Dữ liệu' }).click();
+  await expect(page.getByRole('heading', { name: 'Chọn file dữ liệu' })).toBeVisible();
+};
 async function create(page: Page, slug = 'cms-readmissions') {
   await page.goto('/');
   await page.getByRole('button', { name: 'Chọn thư mục' }).click();
@@ -39,7 +43,8 @@ async function create(page: Page, slug = 'cms-readmissions') {
   await page.getByLabel('Ai sẽ dùng').fill('Trưởng phòng chất lượng');
   await page.getByLabel('Tên thư mục').fill(slug);
   await page.getByRole('button', { name: 'Tạo dự án' }).click();
-  await expect(page.getByRole('heading', { name: 'Chọn file dữ liệu' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Khi nào dự án này' })).toBeVisible();
+  await toData(page);
 }
 const upload = (page: Page, f: ReturnType<typeof csv>) => page.locator('input[type=file]').setInputFiles(f);
 
@@ -94,7 +99,7 @@ test('CMS project: question, data, clean, save, and open again after browser dat
   const pick = page.getByRole('button', { name: 'Chọn thư mục' });
   await expect(pick.or(page.getByRole('link', { name: /Bệnh viện nên/ }))).toBeVisible();
   if (await pick.isVisible()) await pick.click();
-  await expect(page.getByText('Bước 4 trên 7')).toBeVisible();
+  await expect(page.getByText('Xong 1 trên 7 bước')).toBeVisible();
   await axe(page);
   await page.screenshot({ path: 'test-results/list.png', fullPage: true });
   await page.getByRole('link', { name: /Bệnh viện nên/ }).click();
@@ -143,7 +148,7 @@ test('bad files get a reason, and the current data stays', async ({ page }) => {
   await expect(page.getByRole('row', { name: /Xóa dòng trùng lặp 3 2/ })).toBeVisible({ timeout: 30_000 });
 
   // A different file with the same name never replaces the first raw file.
-  await page.getByRole('link', { name: 'Dữ liệu' }).click();
+  await page.getByRole('link', { name: 'Dữ liệu', exact: true }).click();
   await page.getByRole('button', { name: 'Đổi file khác' }).click();
   await expect(page.getByText('Đổi file sẽ bỏ các bước')).toBeVisible();
   await upload(page, csv('ok.csv', 'id,city\n9,Z\n'));
@@ -159,6 +164,7 @@ test('switching projects never mixes their data', async ({ page }) => {
   await page.getByRole('textbox', { name: 'Câu hỏi' }).fill('Second?');
   await page.getByLabel('Ai sẽ dùng').fill('W');
   await page.getByRole('button', { name: 'Tạo dự án' }).click();
+  await toData(page);
   await upload(page, csv('hrrp.csv', cms));
   await page.goto('/#/p/one/data'); // leave while the large file is being read
   await expect(page.getByText('one.csv, 1 dòng')).toBeVisible({ timeout: 30_000 });
@@ -177,6 +183,7 @@ test('iPhone: no folder access, so projects stay in the browser and work offline
   await page.getByRole('textbox', { name: 'Câu hỏi' }).fill('Q one?');
   await page.getByLabel('Ai sẽ dùng').fill('W');
   await page.getByRole('button', { name: 'Tạo dự án' }).click();
+  await toData(page);
   await expect(page.getByText('TXT tối đa 50 MB')).toBeVisible();
   await upload(page, csv('hrrp.csv', cms));
   await page.getByRole('main').getByRole('link', { name: 'Làm sạch' }).click({ timeout: 60_000 });

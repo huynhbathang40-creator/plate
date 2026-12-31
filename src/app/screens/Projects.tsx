@@ -1,14 +1,36 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { PROJECT_STEPS } from '../../contracts/project.ts';
+import { doneSteps } from '../lib/ba.ts';
 import { screenOf, useDomain } from '../parts.tsx';
-import { folder, pickFolder } from '../store/folder.ts';
+import { folder, pickFolder, root } from '../store/folder.ts';
 import { useStore } from '../store/observable.ts';
+import { readBa } from '../store/project-files.ts';
+import { flushBa } from '../store/work.ts';
 import { useText } from '../strings.ts';
 
 export function Projects() {
   const { projects, name, place } = useStore(folder);
   const { t, date } = useText();
   const domain = useDomain();
+  /** Folder name -> number of steps done. Missing while reading, or when its forms cannot be read. */
+  const [done, setDone] = useState<Record<string, number>>({});
+  useEffect(() => {
+    let live = true;
+    void (async () => {
+      await flushBa();
+      const out: Record<string, number> = {};
+      for (const p of projects ?? []) {
+        if ('broken' in p) continue;
+        const ba = await readBa(root(), p.slug).catch(() => 'broken' as const);
+        if (ba !== 'broken') out[p.slug] = doneSteps(p, ba).length;
+      }
+      if (live) setDone(out);
+    })();
+    return () => {
+      live = false;
+    };
+  }, [projects]);
   const day = (iso: string) => {
     const d = new Date(iso);
     return d.toDateString() === new Date().toDateString() ? t('list.today') : date(d);
@@ -53,7 +75,7 @@ export function Projects() {
                     <td>
                       <strong>{t(`step.${p.step}`)}</strong>
                       <span className="small">
-                        {t('list.stepOf', { i: PROJECT_STEPS.indexOf(p.step) + 1, n: PROJECT_STEPS.length })}
+                        {done[p.slug] === undefined ? '' : t('list.doneOf', { i: done[p.slug]!, n: PROJECT_STEPS.length })}
                       </span>
                     </td>
                     <td className="num">{day(p.updated)}</td>

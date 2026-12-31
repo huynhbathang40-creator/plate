@@ -1,7 +1,10 @@
 // Reads and writes project folders on the MacBook (File System Access API). Layout: .claude/skills/project-folder.
-// The app writes project.json, recipe.json, data/ and a first brief.md; every other file belongs to the team.
+// The app writes project.json, ba.json, recipe.json, data/, its own entries in kpis.json and a first brief.md; every
+// other file belongs to the team.
 import { projectSchema, type Project } from '../../contracts/project.ts';
+import { baSchema, emptyBa, type Ba } from '../../contracts/ba.ts';
 import { recipeSchema, type Recipe } from '../../contracts/recipe.ts';
+import { formula, isShare } from '../lib/ba.ts';
 
 type Dir = FileSystemDirectoryHandle;
 export interface BrokenProject {
@@ -96,6 +99,56 @@ export async function createProject(root: Dir, p: Project): Promise<boolean> {
   await write(d, 'brief.md', `# ${valid.question}\n\n**Decision maker:** ${valid.decision_maker}\n`);
   await write(d, 'project.json', json(valid));
   return true;
+}
+
+/** 'broken' when the file is there but cannot be read: the caller must not write over it. */
+export async function readBa(root: Dir, slug: string): Promise<Ba | 'broken'> {
+  const text = await readText(await projectDir(root, slug), 'ba.json');
+  if (text === null) return emptyBa();
+  try {
+    const r = baSchema.safeParse(JSON.parse(text));
+    return r.success ? r.data : 'broken';
+  } catch {
+    return 'broken';
+  }
+}
+
+/** kpis.json is shared with the team: only entries made by the app are replaced, everything else stays as it is. */
+async function writeKpis(d: Dir, kpis: Ba['kpis']): Promise<void> {
+  const text = await readText(d, 'kpis.json');
+  if (text === null && kpis.length === 0) return;
+  let old: { kpis?: unknown } = {};
+  if (text !== null) {
+    try {
+      const v: unknown = JSON.parse(text);
+      if (typeof v !== 'object' || v === null || Array.isArray(v)) return;
+      old = v;
+    } catch {
+      return;
+    }
+  }
+  const others = (Array.isArray(old.kpis) ? old.kpis : []).filter((k: unknown) => (k as { script?: unknown } | null)?.script !== 'plate-app');
+  const mine = kpis.map((k) => ({
+    id: `plate_${k.id}`,
+    label: k.name,
+    meaning: k.meaning,
+    formula: formula(k.calc),
+    unit: isShare(k.calc) ? 'share from 0 to 1' : k.unit,
+    source_column: k.calc.column,
+    good_direction: k.direction || null,
+    target: k.target === null ? null : isShare(k.calc) ? k.target / 100 : k.target,
+    value: k.value?.value ?? null,
+    rows: k.value?.n ?? null,
+    script: 'plate-app',
+  }));
+  const next = json({ ...old, kpis: [...others, ...mine] });
+  if (next !== text) await write(d, 'kpis.json', next);
+}
+
+export async function writeBa(root: Dir, slug: string, ba: Ba): Promise<void> {
+  const d = await projectDir(root, slug);
+  await write(d, 'ba.json', json(baSchema.parse(ba)));
+  await writeKpis(d, ba.kpis);
 }
 
 async function sameBytes(a: File, b: File): Promise<boolean> {

@@ -1,6 +1,7 @@
 // The open project: its file in the engine, the cleaning recipe and what the screens show. The folder is the source of
 // truth; this only mirrors it, so opening a project always rebuilds the same state from its files.
 import type { Profile } from '../../contracts/profile.ts';
+import type { Ba } from '../../contracts/ba.ts';
 import type { Analysis } from '../../contracts/analysis.ts';
 import type { DashboardSpec } from '../../contracts/dashboard.ts';
 import { PROJECT_STEPS, type Project, type ProjectStep } from '../../contracts/project.ts';
@@ -29,6 +30,10 @@ export interface WorkState {
   busy: 'open' | 'read' | 'clean' | 'save' | null;
   error: WorkError | null;
   project: Project | null;
+  /** The business analysis forms. null while opening, or when ba.json cannot be read. */
+  ba: Ba | null;
+  baBroken: boolean;
+  baState: 'idle' | 'saving' | 'saved' | 'failed';
   /** Quality of the raw file. */
   profile: Profile | null;
   cleanProfile: Profile | null;
@@ -47,6 +52,9 @@ const EMPTY: WorkState = {
   busy: null,
   error: null,
   project: null,
+  ba: null,
+  baBroken: false,
+  baState: 'idle',
   profile: null,
   cleanProfile: null,
   recipe: null,
@@ -144,7 +152,10 @@ export async function openProject(slug: string, force = false): Promise<void> {
     const project = await files.readProject(root(), slug);
     if (mine !== turn) return;
     if (!project) return work.set({ busy: null, error: { kind: 'not_found' } });
-    work.set({ project });
+    await flushBa();
+    const ba = await files.readBa(root(), slug);
+    if (mine !== turn) return;
+    work.set({ project, ba: ba === 'broken' ? null : ba, baBroken: ba === 'broken' });
     if (!project.data) return work.set({ busy: null });
     const file = await files.readRaw(root(), slug, project.data.file);
     if (mine !== turn) return;
@@ -204,6 +215,7 @@ export async function pickFile(file: File, sheet: string | null = null): Promise
       data: { file: name, size: file.size, rows: r.rows, columns: r.columns, score: r.profile.health.score, load: r.load },
     });
     if (mine !== turn) return false;
+    forgetValues();
     answers = {};
     work.set({ busy: null, profile: r.profile, recipe: null, steps: [], cleanProfile: null, undone: false, questions: [] });
     return true;
@@ -241,6 +253,7 @@ async function keep(): Promise<void> {
   const { slug, recipe } = work.get();
   await files.writeRecipe(root(), slug!, recipe);
   await save({ step: 'clean', clean: null });
+  forgetValues();
 }
 
 export const startClean = (): Promise<void> =>
@@ -334,10 +347,49 @@ export function saveDashboard(dashboard: DashboardSpec): Promise<void> {
   const { recipe, slug } = work.get();
   if (!recipe || !slug) return Promise.resolve();
   work.set({ recipe: { ...recipe, dashboard } });
+  if (work.get().ba?.approved.dashboard) updateBa((b) => ({ ...b, approved: { ...b.approved, dashboard: null } }));
   return quietly(async () => {
     await files.writeRecipe(root(), slug, work.get().recipe);
     await save({});
   });
+}
+
+/** Forms are saved shortly after the last key, and before another project or page is opened. */
+let pending: { slug: string; ba: Ba } | null = null;
+let timer: ReturnType<typeof setTimeout> | undefined;
+export function updateBa(change: (b: Ba) => Ba): void {
+  const { ba, slug } = work.get();
+  if (!ba || !slug) return;
+  const next = change(ba);
+  work.set({ ba: next, baState: 'saving' });
+  pending = { slug, ba: next };
+  clearTimeout(timer);
+  timer = setTimeout(() => void flushBa(), 400);
+}
+
+let writing: Promise<void> = Promise.resolve();
+export function flushBa(): Promise<void> {
+  clearTimeout(timer);
+  const p = pending;
+  pending = null;
+  if (p)
+    writing = writing.then(async () => {
+      try {
+        await files.writeBa(root(), p.slug, p.ba);
+        if (work.get().slug === p.slug && !pending) work.set({ baState: 'saved' });
+      } catch {
+        // Kept for the next try, unless something newer is already waiting.
+        pending ??= p;
+        if (work.get().slug === p.slug) work.set({ baState: 'failed' });
+      }
+    });
+  return writing;
+}
+if (typeof window !== 'undefined') window.addEventListener('pagehide', () => void flushBa());
+
+/** Numbers belong to one cleaned table. When it changes they are calculated again, never kept. */
+function forgetValues(): void {
+  if (work.get().ba?.kpis.some((k) => k.value)) updateBa((b) => ({ ...b, kpis: b.kpis.map((k) => ({ ...k, value: null })) }));
 }
 
 /** The saved clean file, for browsers where the person cannot open the folder. */

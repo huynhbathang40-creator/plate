@@ -7,6 +7,7 @@ import { refresh, root } from '../store/folder.ts';
 import { createProject } from '../store/project-files.ts';
 import { editQuestion } from '../store/work.ts';
 import { useText } from '../strings.ts';
+import { Techniques } from './ba/Brief.tsx';
 
 const KNOWN = ['healthcare', 'finance'];
 
@@ -64,7 +65,7 @@ export function Question({ project }: { project?: Project }) {
         return;
       }
       await refresh();
-      void navigate(`/p/${slug}/data`);
+      void navigate(`/p/${slug}/question/goals`);
     } catch {
       setState('failed');
     }
@@ -108,6 +109,7 @@ export function Question({ project }: { project?: Project }) {
           <span role="status">{state === 'saved' ? t('q.saved') : ''}</span>
         </div>
       </form>
+      {project && <Techniques project={project} />}
     </>
   );
 }

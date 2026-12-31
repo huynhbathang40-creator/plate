@@ -1,9 +1,11 @@
 // All words on screen, Vietnamese and English side by side (decision D2). `{x}` is replaced by the caller.
 import { useStore, createStore } from './store/observable.ts';
+import { BA } from './strings-ba.ts';
 
 export type Lang = 'vi' | 'en';
 
 const S = {
+  ...BA,
   'app.home': ['Plate, về trang dự án', 'Plate, back to projects'],
   'app.lang': ['VI / EN, đổi sang tiếng Anh', 'VI / EN, switch to Vietnamese'],
   'app.loading': ['Đang mở…', 'Opening…'],
@@ -49,7 +51,7 @@ const S = {
   'list.domain': ['Lĩnh vực', 'Domain'],
   'list.step': ['Đang ở bước', 'Current step'],
   'list.updated': ['Cập nhật', 'Updated'],
-  'list.stepOf': ['Bước {i} trên {n}', 'Step {i} of {n}'],
+  'list.doneOf': ['Xong {i} trên {n} bước', '{i} of {n} steps done'],
   'list.today': ['Hôm nay', 'Today'],
   'list.empty': ['Chưa có dự án nào. Bắt đầu bằng một câu hỏi bạn muốn trả lời.', 'No projects yet. Start with a question you want to answer.'],
   'list.where': ['Mọi dự án nằm trong thư mục {name} trên MacBook này.', 'Every project is in the {name} folder on this MacBook.'],

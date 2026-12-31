@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { PROJECT_STEPS, type Project } from '../contracts/project.ts';
+import { doneSteps } from './lib/ba.ts';
 import { useStore } from './store/observable.ts';
 import { work, type WorkError } from './store/work.ts';
 import { toggleLang, useText } from './strings.ts';
@@ -11,6 +12,8 @@ export const screenOf = (step: Project['step']): string => (READY as readonly st
 
 export function Header({ project, current }: { project?: Project; current?: Project['step'] }) {
   const { t } = useText();
+  const { ba } = useStore(work);
+  const done = project && ba ? doneSteps(project, ba) : [];
   return (
     <header className="wrap">
       <Link className="logo" to="/" aria-label={t('app.home')}>
@@ -31,6 +34,8 @@ export function Header({ project, current }: { project?: Project; current?: Proj
             (READY as readonly string[]).includes(s) ? (
               <Link key={s} to={`/p/${project.slug}/${s}`} aria-current={s === current ? 'step' : undefined}>
                 {t(`step.${s}`)}
+                {done.includes(s) && <span className="hidden">, {t('done.stepDone')}</span>}
+                {done.includes(s) && <span aria-hidden="true"> ✓</span>}
               </Link>
             ) : (
               <span key={s} title={t('nav.later')}>

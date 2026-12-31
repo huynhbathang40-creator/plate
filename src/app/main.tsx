@@ -6,6 +6,11 @@ import { StrictMode, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, Navigate, Route, Routes, useParams } from 'react-router';
 import { ErrorNote, Header } from './parts.tsx';
+import { flushBa } from './store/work.ts';
+import { Asks, Goals, Raci, Scope, Stakeholders } from './screens/ba/Brief.tsx';
+import { Dictionary } from './screens/ba/Dictionary.tsx';
+import { Kpis } from './screens/ba/Kpis.tsx';
+import { StepDone, SubNav } from './screens/ba/parts.tsx';
 import { Analysis } from './screens/Analysis.tsx';
 import { Clean } from './screens/Clean.tsx';
 import { Dashboard } from './screens/Dashboard.tsx';
@@ -18,7 +23,11 @@ import { useStore } from './store/observable.ts';
 import { dismissFileError, openProject, work } from './store/work.ts';
 import { useText } from './strings.ts';
 
-function ProjectScreen({ step }: { step: 'question' | 'data' | 'clean' | 'analysis' | 'dashboard' }) {
+type Step = 'question' | 'data' | 'clean' | 'analysis' | 'dashboard';
+/** Forms that belong to a step but have a screen of their own. */
+const FORMS = { goals: Goals, scope: Scope, stakeholders: Stakeholders, raci: Raci, asks: Asks, dictionary: Dictionary, kpi: Kpis };
+
+function ProjectScreen({ step, form }: { step: Step; form?: keyof typeof FORMS }) {
   const slug = useParams().slug ?? '';
   const s = useStore(work);
   const { t } = useText();
@@ -26,6 +35,9 @@ function ProjectScreen({ step }: { step: 'question' | 'data' | 'clean' | 'analys
     void openProject(slug);
   }, [slug]);
   useEffect(dismissFileError, [step]);
+  // A form is written before its screen goes away.
+  useEffect(() => () => void flushBa(), [step, form]);
+  const Extra = form && FORMS[form];
   const project = s.slug === slug ? s.project : null;
   return (
     <>
@@ -33,11 +45,16 @@ function ProjectScreen({ step }: { step: 'question' | 'data' | 'clean' | 'analys
       <main className="wrap">
         {!project && s.error && <ErrorNote error={s.error} />}
         {!project && !s.error && <p role="status">{t('busy.open')}</p>}
-        {project && step === 'question' && <Question key={slug} project={project} />}
-        {project && step === 'data' && <Data key={slug} project={project} />}
+        {project && step === 'question' && <SubNav project={project} step={step} current={form ?? 'question'} />}
+        {project && step === 'data' && <SubNav project={project} step={step} current={form ?? 'file'} />}
+        {project && step === 'analysis' && <SubNav project={project} step={step} current={form ?? 'compare'} />}
+        {project && Extra && <Extra key={`${slug}-${form}`} project={project} />}
+        {project && !Extra && step === 'question' && <Question key={slug} project={project} />}
+        {project && !Extra && step === 'data' && <Data key={slug} project={project} />}
         {project && step === 'clean' && <Clean key={slug} project={project} />}
-        {project && step === 'analysis' && <Analysis key={slug} project={project} />}
+        {project && !Extra && step === 'analysis' && <Analysis key={slug} project={project} />}
         {project && step === 'dashboard' && <Dashboard key={slug} project={project} />}
+        {project && <StepDone project={project} step={step} />}
       </main>
     </>
   );
@@ -62,6 +79,11 @@ function App() {
       <Route path="/p/:slug/clean" element={<ProjectScreen step="clean" />} />
       <Route path="/p/:slug/analysis" element={<ProjectScreen step="analysis" />} />
       <Route path="/p/:slug/dashboard" element={<ProjectScreen step="dashboard" />} />
+      {(['goals', 'scope', 'stakeholders', 'raci', 'asks'] as const).map((f) => (
+        <Route key={f} path={`/p/:slug/question/${f}`} element={<ProjectScreen step="question" form={f} />} />
+      ))}
+      <Route path="/p/:slug/data/dictionary" element={<ProjectScreen step="data" form="dictionary" />} />
+      <Route path="/p/:slug/analysis/kpi" element={<ProjectScreen step="analysis" form="kpi" />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import { buildDashboardSpec, isRate } from '../../charts/autopick.ts';
+import { buildDashboardSpec } from '../../charts/autopick.ts';
 import type { Analysis as Spec } from '../../contracts/analysis.ts';
 import type { InsightFact } from '../../contracts/insight.ts';
 import type { ColumnProfile } from '../../contracts/profile.ts';
@@ -8,7 +8,8 @@ import type { Project } from '../../contracts/project.ts';
 import { selectFacts } from '../../insights/select.ts';
 import { renderTemplate } from '../../insights/templates/index.ts';
 import { engine } from '../engine-client.ts';
-import { currentAnalysis, focusColumns, groupColumns, measureColumns, yesNoColumns } from '../lib/analysis.ts';
+import { currentAnalysis, focusColumns, groupColumns } from '../lib/analysis.ts';
+import { measureChoices, measureKey } from '../lib/measure.ts';
 import { ErrorNote, NeedsClean } from '../parts.tsx';
 import { useStore } from '../store/observable.ts';
 import { reachStep, saveAnalysis, work } from '../store/work.ts';
@@ -118,34 +119,19 @@ function Controls({ cols, spec }: { cols: readonly ColumnProfile[]; spec: Spec }
   }, [focusColumn]);
 
   const set = (patch: Partial<Spec>) => void saveAnalysis({ ...spec, ...patch });
-  const measures = measureColumns(cols);
-  const options = [
-    { key: 'count', label: t('an.opt.count') },
-    ...yesNoColumns(cols).map((c) => ({ key: `share_yes:${c.name}`, label: t('an.opt.share_yes', { column: c.name }) })),
-    ...measures.flatMap((c) => [
-      ...(isRate(c.name) ? [] : [{ key: `sum:${c.name}`, label: t('an.opt.sum', { column: c.name }) }]),
-      { key: `avg:${c.name}`, label: t('an.opt.avg', { column: c.name }) },
-      { key: `share_above:${c.name}`, label: t('an.opt.share_above', { column: c.name }) },
-    ]),
-  ];
+  const options = measureChoices(cols);
   const pickMeasure = (key: string) => {
     setDraft(null);
-    if (key === 'count') return set({ agg: 'count', column: null, threshold: null });
-    const at = key.indexOf(':');
-    const agg = key.slice(0, at) as Spec['agg'];
-    const column = key.slice(at + 1);
-    const c = measures.find((x) => x.name === column);
-    // A starting point that splits the data: 1 for ratios around 1, otherwise the median.
-    const start = Number(c?.min) < 1 && Number(c?.max) > 1 && /ratio|index/i.test(column) ? 1 : Number((c?.q50 ?? 0).toPrecision(3));
-    set({ agg, column, threshold: agg === 'share_above' ? start : null });
+    const m = options.find((o) => measureKey(o) === key);
+    if (m) set(m);
   };
   const list = values && values.column === focusColumn ? values.list : [];
   return (
     <div className="controls panel-line">
       <label className="field">
         <span className="small">{t('an.measure')}</span>
-        <select value={spec.column === null ? 'count' : `${spec.agg}:${spec.column}`} onChange={(e) => pickMeasure(e.target.value)}>
-          {options.map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}
+        <select value={measureKey(spec)} onChange={(e) => pickMeasure(e.target.value)}>
+          {options.map((o) => <option key={measureKey(o)} value={measureKey(o)}>{t(`an.opt.${o.agg}` as Key, { column: o.column ?? '' })}</option>)}
         </select>
       </label>
       {spec.agg === 'share_above' && (
